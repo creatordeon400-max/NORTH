@@ -1,0 +1,14 @@
+persona_say allowed emotion values:
+neutral, joy, sad, angry, surprised, thinking
+
+There is no "concern" value. "sad" was used as the closest concern-like test.
+
+Test results (all status=spoken, intensity=0.85):
+- neutral: "Hello. I'm Terry. Ready to learn?" -> gesture null, turn 1
+- joy: "Excellent! Let's make this fun." -> gesture av-celebrating, turn 2
+- thinking: "Hmm, let me think about that for a moment." -> gesture facepalm, turn 3
+- sad (concern-like): "That sounds difficult. Let's work through it together." -> gesture defeated, turn 4
+- thinking alternate: "Let me consider that carefully." -> gesture facepalm, turn 5
+- neutral alternate: "Good morning. I'm Terry." -> gesture null, turn 6
+
+Limitation: the thinking/concern gestures are not teacher-appropriate. Custom/blended gestures are needed for production.

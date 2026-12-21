@@ -23,6 +23,30 @@ pnpm-debug.log*
 *.sqlite
 *.sqlite3
 
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Tool-generated
+.playwright-mcp/
+.kilo/
+
+# Local document storage (Study Studio development adapter)
+storage/
+
+# Research production bulk — preserved locally, excluded from git (hundreds of MB).
+# Text reports, persona JSON and the validated Terry.glb remain tracked.
+research/**/*.blend
+research/**/*.blend1
+research/character-platforms/assetmonkey-peasant-sample.glb
+research/terry/Terry_threews.glb
+research/terry/renders/rev02/animations/*/*_*.png
+research/terry/renders/rev03/vendor/
+research/terry/renders/rev03/index.html
+research/terry/renders/rev04/index.html
+research/terry/renders/rev05/index.html
+*.bak
+
 # Editor and operating system
 .vscode/
 .DS_Store

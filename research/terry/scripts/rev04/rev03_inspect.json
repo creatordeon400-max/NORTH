@@ -1,0 +1,2949 @@
+﻿{
+ "engine": "CYCLES",
+ "res": [
+  256,
+  256
+ ],
+ "objects": [
+  {
+   "name": "GEO-skeletion.arm_humerus.L",
+   "type": "MESH",
+   "parent": "GEO-skeletion.shoulder_scapula.L",
+   "verts": 337,
+   "polys": 335,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.arm_humerus.R",
+   "type": "MESH",
+   "parent": "GEO-skeletion.shoulder_scapula.R",
+   "verts": 337,
+   "polys": 335,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.arm_radius.L",
+   "type": "MESH",
+   "parent": "GEO-skeletion.arm_humerus.L",
+   "verts": 178,
+   "polys": 176,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.arm_radius.R",
+   "type": "MESH",
+   "parent": "GEO-skeletion.arm_humerus.R",
+   "verts": 178,
+   "polys": 176,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.arm_ulna.L",
+   "type": "MESH",
+   "parent": "GEO-skeletion.arm_humerus.L",
+   "verts": 204,
+   "polys": 202,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.arm_ulna.R",
+   "type": "MESH",
+   "parent": "GEO-skeletion.arm_humerus.R",
+   "verts": 204,
+   "polys": 202,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.clavicle.L",
+   "type": "MESH",
+   "parent": "GEO-skeletion.ripcage",
+   "verts": 78,
+   "polys": 76,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.clavicle.R",
+   "type": "MESH",
+   "parent": "GEO-skeletion.ripcage",
+   "verts": 78,
+   "polys": 76,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.coccygeal",
+   "type": "MESH",
+   "parent": "GEO-skeletion.sacral",
+   "verts": 75,
+   "polys": 63,
+   "mods": [
+    "MIRROR",
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.distal.1.L",
+   "type": "MESH",
+   "parent": "GEO-skeletion.proximal.1.L",
+   "verts": 64,
+   "polys": 62,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.distal.1.R",
+   "type": "MESH",
+   "parent": "GEO-skeletion.proximal.1.R",
+   "verts": 64,
+   "polys": 62,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.distal.2.L",
+   "type": "MESH",
+   "parent": "GEO-skeletion.middle.2.L",
+   "verts": 64,
+   "polys": 62,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.distal.2.R",
+   "type": "MESH",
+   "parent": "GEO-skeletion.middle.2.R",
+   "verts": 64,
+   "polys": 62,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.distal.3.L",
+   "type": "MESH",
+   "parent": "GEO-skeletion.middle.3.L",
+   "verts": 64,
+   "polys": 62,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.distal.3.R",
+   "type": "MESH",
+   "parent": "GEO-skeletion.middle.3.R",
+   "verts": 64,
+   "polys": 62,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.distal.4.L",
+   "type": "MESH",
+   "parent": "GEO-skeletion.middle.4.L",
+   "verts": 64,
+   "polys": 62,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.distal.4.R",
+   "type": "MESH",
+   "parent": "GEO-skeletion.middle.4.R",
+   "verts": 64,
+   "polys": 62,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.distal.5.L",
+   "type": "MESH",
+   "parent": "GEO-skeletion.middle.5.L",
+   "verts": 64,
+   "polys": 62,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.distal.5.R",
+   "type": "MESH",
+   "parent": "GEO-skeletion.middle.5.R",
+   "verts": 64,
+   "polys": 62,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.distal.index.L",
+   "type": "MESH",
+   "parent": "GEO-skeletion.middle.index.L",
+   "verts": 66,
+   "polys": 64,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.distal.index.R",
+   "type": "MESH",
+   "parent": "GEO-skeletion.middle.index.R",
+   "verts": 66,
+   "polys": 64,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.distal.little.L",
+   "type": "MESH",
+   "parent": "GEO-skeletion.middle.little.L",
+   "verts": 66,
+   "polys": 64,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.distal.little.R",
+   "type": "MESH",
+   "parent": "GEO-skeletion.middle.little.R",
+   "verts": 66,
+   "polys": 64,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.distal.middle.L",
+   "type": "MESH",
+   "parent": "GEO-skeletion.middle.middle.L",
+   "verts": 66,
+   "polys": 64,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.distal.middle.R",
+   "type": "MESH",
+   "parent": "GEO-skeletion.middle.middle.R",
+   "verts": 66,
+   "polys": 64,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.distal.ring.L",
+   "type": "MESH",
+   "parent": "GEO-skeletion.middle.ring.L",
+   "verts": 66,
+   "polys": 64,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.distal.ring.R",
+   "type": "MESH",
+   "parent": "GEO-skeletion.middle.ring.R",
+   "verts": 66,
+   "polys": 64,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.distal.thumb.L",
+   "type": "MESH",
+   "parent": "GEO-skeletion.proximal.thumb.L",
+   "verts": 66,
+   "polys": 64,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.distal.thumb.R",
+   "type": "MESH",
+   "parent": "GEO-skeletion.proximal.thumb.R",
+   "verts": 66,
+   "polys": 64,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.foot_calcaneus.L",
+   "type": "MESH",
+   "parent": "GEO-skeletion.foot_talus.L",
+   "verts": 85,
+   "polys": 83,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.foot_calcaneus.R",
+   "type": "MESH",
+   "parent": "GEO-skeletion.foot_talus.R",
+   "verts": 85,
+   "polys": 83,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.foot_center.L",
+   "type": "MESH",
+   "parent": "GEO-skeletion.foot_talus.L",
+   "verts": 255,
+   "polys": 245,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.foot_center.R",
+   "type": "MESH",
+   "parent": "GEO-skeletion.foot_talus.R",
+   "verts": 255,
+   "polys": 245,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.foot_talus.L",
+   "type": "MESH",
+   "parent": "GEO-skeletion.leg_tibula.L",
+   "verts": 139,
+   "polys": 137,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.foot_talus.R",
+   "type": "MESH",
+   "parent": "GEO-skeletion.leg_tibula.R",
+   "verts": 139,
+   "polys": 137,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.hand_center.L",
+   "type": "MESH",
+   "parent": "GEO-skeletion.arm_radius.L",
+   "verts": 530,
+   "polys": 516,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.hand_center.R",
+   "type": "MESH",
+   "parent": "GEO-skeletion.arm_radius.R",
+   "verts": 530,
+   "polys": 516,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.hip",
+   "type": "MESH",
+   "parent": null,
+   "verts": 648,
+   "polys": 648,
+   "mods": [
+    "MIRROR",
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.leg_femur.L",
+   "type": "MESH",
+   "parent": "GEO-skeletion.hip",
+   "verts": 291,
+   "polys": 289,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.leg_femur.R",
+   "type": "MESH",
+   "parent": "GEO-skeletion.hip",
+   "verts": 291,
+   "polys": 289,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.leg_fibula.L",
+   "type": "MESH",
+   "parent": "GEO-skeletion.leg_tibula.L",
+   "verts": 102,
+   "polys": 100,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.leg_fibula.R",
+   "type": "MESH",
+   "parent": "GEO-skeletion.leg_tibula.R",
+   "verts": 102,
+   "polys": 100,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.leg_patella.L",
+   "type": "MESH",
+   "parent": "GEO-skeletion.leg_tibula.L",
+   "verts": 35,
+   "polys": 33,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.leg_patella.R",
+   "type": "MESH",
+   "parent": "GEO-skeletion.leg_tibula.R",
+   "verts": 35,
+   "polys": 33,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.leg_tibula.L",
+   "type": "MESH",
+   "parent": "GEO-skeletion.leg_femur.L",
+   "verts": 242,
+   "polys": 240,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.leg_tibula.R",
+   "type": "MESH",
+   "parent": "GEO-skeletion.leg_femur.R",
+   "verts": 242,
+   "polys": 240,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.metacarpal.index.L",
+   "type": "MESH",
+   "parent": "GEO-skeletion.hand_center.L",
+   "verts": 86,
+   "polys": 84,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.metacarpal.index.R",
+   "type": "MESH",
+   "parent": "GEO-skeletion.hand_center.R",
+   "verts": 86,
+   "polys": 84,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.metacarpal.little.L",
+   "type": "MESH",
+   "parent": "GEO-skeletion.hand_center.L",
+   "verts": 86,
+   "polys": 84,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.metacarpal.little.R",
+   "type": "MESH",
+   "parent": "GEO-skeletion.hand_center.R",
+   "verts": 86,
+   "polys": 84,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.metacarpal.middle.L",
+   "type": "MESH",
+   "parent": "GEO-skeletion.hand_center.L",
+   "verts": 86,
+   "polys": 84,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.metacarpal.middle.R",
+   "type": "MESH",
+   "parent": "GEO-skeletion.hand_center.R",
+   "verts": 86,
+   "polys": 84,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.metacarpal.ring.L",
+   "type": "MESH",
+   "parent": "GEO-skeletion.hand_center.L",
+   "verts": 86,
+   "polys": 84,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.metacarpal.ring.R",
+   "type": "MESH",
+   "parent": "GEO-skeletion.hand_center.R",
+   "verts": 86,
+   "polys": 84,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.metacarpal.thumb.L",
+   "type": "MESH",
+   "parent": "GEO-skeletion.hand_center.L",
+   "verts": 100,
+   "polys": 98,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.metacarpal.thumb.R",
+   "type": "MESH",
+   "parent": "GEO-skeletion.hand_center.R",
+   "verts": 100,
+   "polys": 98,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.metatarsal.1.L",
+   "type": "MESH",
+   "parent": "GEO-skeletion.foot_center.L",
+   "verts": 142,
+   "polys": 140,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.metatarsal.1.R",
+   "type": "MESH",
+   "parent": "GEO-skeletion.foot_center.R",
+   "verts": 142,
+   "polys": 140,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.metatarsal.2.L",
+   "type": "MESH",
+   "parent": "GEO-skeletion.foot_center.L",
+   "verts": 107,
+   "polys": 105,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.metatarsal.2.R",
+   "type": "MESH",
+   "parent": "GEO-skeletion.foot_center.R",
+   "verts": 107,
+   "polys": 105,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.metatarsal.3.L",
+   "type": "MESH",
+   "parent": "GEO-skeletion.foot_center.L",
+   "verts": 107,
+   "polys": 105,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.metatarsal.3.R",
+   "type": "MESH",
+   "parent": "GEO-skeletion.foot_center.R",
+   "verts": 107,
+   "polys": 105,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.metatarsal.4.L",
+   "type": "MESH",
+   "parent": "GEO-skeletion.foot_center.L",
+   "verts": 107,
+   "polys": 105,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.metatarsal.4.R",
+   "type": "MESH",
+   "parent": "GEO-skeletion.foot_center.R",
+   "verts": 107,
+   "polys": 105,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.metatarsal.5.L",
+   "type": "MESH",
+   "parent": "GEO-skeletion.foot_center.L",
+   "verts": 99,
+   "polys": 97,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.metatarsal.5.R",
+   "type": "MESH",
+   "parent": "GEO-skeletion.foot_center.R",
+   "verts": 99,
+   "polys": 97,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.middle.2.L",
+   "type": "MESH",
+   "parent": "GEO-skeletion.proximal.2.L",
+   "verts": 74,
+   "polys": 72,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.middle.2.R",
+   "type": "MESH",
+   "parent": "GEO-skeletion.proximal.2.R",
+   "verts": 74,
+   "polys": 72,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.middle.3.L",
+   "type": "MESH",
+   "parent": "GEO-skeletion.proximal.3.L",
+   "verts": 74,
+   "polys": 72,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.middle.3.R",
+   "type": "MESH",
+   "parent": "GEO-skeletion.proximal.3.R",
+   "verts": 74,
+   "polys": 72,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.middle.4.L",
+   "type": "MESH",
+   "parent": "GEO-skeletion.proximal.4.L",
+   "verts": 74,
+   "polys": 72,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.middle.4.R",
+   "type": "MESH",
+   "parent": "GEO-skeletion.proximal.4.R",
+   "verts": 74,
+   "polys": 72,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.middle.5.L",
+   "type": "MESH",
+   "parent": "GEO-skeletion.proximal.5.L",
+   "verts": 54,
+   "polys": 52,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.middle.5.R",
+   "type": "MESH",
+   "parent": "GEO-skeletion.proximal.5.R",
+   "verts": 54,
+   "polys": 52,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.middle.index.L",
+   "type": "MESH",
+   "parent": "GEO-skeletion.proximal.index.L",
+   "verts": 102,
+   "polys": 100,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.middle.index.R",
+   "type": "MESH",
+   "parent": "GEO-skeletion.proximal.index.R",
+   "verts": 102,
+   "polys": 100,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.middle.little.L",
+   "type": "MESH",
+   "parent": "GEO-skeletion.proximal.little.L",
+   "verts": 102,
+   "polys": 100,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.middle.little.R",
+   "type": "MESH",
+   "parent": "GEO-skeletion.proximal.little.R",
+   "verts": 102,
+   "polys": 100,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.middle.middle.L",
+   "type": "MESH",
+   "parent": "GEO-skeletion.proximal.middle.L",
+   "verts": 102,
+   "polys": 100,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.middle.middle.R",
+   "type": "MESH",
+   "parent": "GEO-skeletion.proximal.middle.R",
+   "verts": 102,
+   "polys": 100,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.middle.ring.L",
+   "type": "MESH",
+   "parent": "GEO-skeletion.proximal.ring.L",
+   "verts": 102,
+   "polys": 100,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.middle.ring.R",
+   "type": "MESH",
+   "parent": "GEO-skeletion.proximal.ring.R",
+   "verts": 102,
+   "polys": 100,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.proximal.1.L",
+   "type": "MESH",
+   "parent": "GEO-skeletion.metatarsal.1.L",
+   "verts": 94,
+   "polys": 92,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.proximal.1.R",
+   "type": "MESH",
+   "parent": "GEO-skeletion.metatarsal.1.R",
+   "verts": 94,
+   "polys": 92,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.proximal.2.L",
+   "type": "MESH",
+   "parent": "GEO-skeletion.metatarsal.2.L",
+   "verts": 74,
+   "polys": 72,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.proximal.2.R",
+   "type": "MESH",
+   "parent": "GEO-skeletion.metatarsal.2.R",
+   "verts": 74,
+   "polys": 72,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.proximal.3.L",
+   "type": "MESH",
+   "parent": "GEO-skeletion.metatarsal.3.L",
+   "verts": 74,
+   "polys": 72,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.proximal.3.R",
+   "type": "MESH",
+   "parent": "GEO-skeletion.metatarsal.3.R",
+   "verts": 74,
+   "polys": 72,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.proximal.4.L",
+   "type": "MESH",
+   "parent": "GEO-skeletion.metatarsal.4.L",
+   "verts": 74,
+   "polys": 72,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.proximal.4.R",
+   "type": "MESH",
+   "parent": "GEO-skeletion.metatarsal.4.R",
+   "verts": 74,
+   "polys": 72,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.proximal.5.L",
+   "type": "MESH",
+   "parent": "GEO-skeletion.metatarsal.5.L",
+   "verts": 74,
+   "polys": 72,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.proximal.5.R",
+   "type": "MESH",
+   "parent": "GEO-skeletion.metatarsal.5.R",
+   "verts": 74,
+   "polys": 72,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.proximal.index.L",
+   "type": "MESH",
+   "parent": "GEO-skeletion.metacarpal.index.L",
+   "verts": 82,
+   "polys": 80,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.proximal.index.R",
+   "type": "MESH",
+   "parent": "GEO-skeletion.metacarpal.index.R",
+   "verts": 82,
+   "polys": 80,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.proximal.little.L",
+   "type": "MESH",
+   "parent": "GEO-skeletion.metacarpal.little.L",
+   "verts": 82,
+   "polys": 80,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.proximal.little.R",
+   "type": "MESH",
+   "parent": "GEO-skeletion.metacarpal.little.R",
+   "verts": 82,
+   "polys": 80,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.proximal.middle.L",
+   "type": "MESH",
+   "parent": "GEO-skeletion.metacarpal.middle.L",
+   "verts": 82,
+   "polys": 80,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.proximal.middle.R",
+   "type": "MESH",
+   "parent": "GEO-skeletion.metacarpal.middle.R",
+   "verts": 82,
+   "polys": 80,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.proximal.ring.L",
+   "type": "MESH",
+   "parent": "GEO-skeletion.metacarpal.ring.L",
+   "verts": 82,
+   "polys": 80,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.proximal.ring.R",
+   "type": "MESH",
+   "parent": "GEO-skeletion.metacarpal.ring.R",
+   "verts": 82,
+   "polys": 80,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.proximal.thumb.L",
+   "type": "MESH",
+   "parent": "GEO-skeletion.metacarpal.thumb.L",
+   "verts": 82,
+   "polys": 80,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.proximal.thumb.R",
+   "type": "MESH",
+   "parent": "GEO-skeletion.metacarpal.thumb.R",
+   "verts": 82,
+   "polys": 80,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.ripcage",
+   "type": "MESH",
+   "parent": "GEO-skeletion.hip",
+   "verts": 2135,
+   "polys": 2084,
+   "mods": [
+    "MIRROR",
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.sacral",
+   "type": "MESH",
+   "parent": "GEO-skeletion.hip",
+   "verts": 590,
+   "polys": 569,
+   "mods": [
+    "MIRROR",
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.shoulder_scapula.L",
+   "type": "MESH",
+   "parent": "GEO-skeletion.ripcage",
+   "verts": 384,
+   "polys": 382,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.shoulder_scapula.R",
+   "type": "MESH",
+   "parent": "GEO-skeletion.ripcage",
+   "verts": 384,
+   "polys": 382,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.skull",
+   "type": "MESH",
+   "parent": "GEO-skeletion.spine_cervical_c1",
+   "verts": 11684,
+   "polys": 11634,
+   "mods": [
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.spine_cervical_c1",
+   "type": "MESH",
+   "parent": "GEO-skeletion.spine_cervical_c2",
+   "verts": 179,
+   "polys": 172,
+   "mods": [
+    "MIRROR",
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.spine_cervical_c2",
+   "type": "MESH",
+   "parent": "GEO-skeletion.spine_cervical_c3",
+   "verts": 297,
+   "polys": 279,
+   "mods": [
+    "MIRROR",
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.spine_cervical_c3",
+   "type": "MESH",
+   "parent": "GEO-skeletion.spine_cervical_c4",
+   "verts": 306,
+   "polys": 289,
+   "mods": [
+    "MIRROR",
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.spine_cervical_c4",
+   "type": "MESH",
+   "parent": "GEO-skeletion.spine_cervical_c5",
+   "verts": 306,
+   "polys": 289,
+   "mods": [
+    "MIRROR",
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.spine_cervical_c5",
+   "type": "MESH",
+   "parent": "GEO-skeletion.spine_cervical_c6",
+   "verts": 306,
+   "polys": 289,
+   "mods": [
+    "MIRROR",
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.spine_cervical_c6",
+   "type": "MESH",
+   "parent": "GEO-skeletion.spine_cervical_c7",
+   "verts": 306,
+   "polys": 289,
+   "mods": [
+    "MIRROR",
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.spine_cervical_c7",
+   "type": "MESH",
+   "parent": "GEO-skeletion.spine_thoracic_t1",
+   "verts": 306,
+   "polys": 289,
+   "mods": [
+    "MIRROR",
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.spine_lumbar_l1",
+   "type": "MESH",
+   "parent": "GEO-skeletion.spine_lumbar_l1.5",
+   "verts": 256,
+   "polys": 238,
+   "mods": [
+    "MIRROR",
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.spine_lumbar_l1.5",
+   "type": "MESH",
+   "parent": "GEO-skeletion.spine_lumbar_l2",
+   "verts": 58,
+   "polys": 50,
+   "mods": [
+    "MIRROR",
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.spine_lumbar_l2",
+   "type": "MESH",
+   "parent": "GEO-skeletion.spine_lumbar_l2.5",
+   "verts": 256,
+   "polys": 238,
+   "mods": [
+    "MIRROR",
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.spine_lumbar_l2.5",
+   "type": "MESH",
+   "parent": "GEO-skeletion.spine_lumbar_l3",
+   "verts": 58,
+   "polys": 50,
+   "mods": [
+    "MIRROR",
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.spine_lumbar_l3",
+   "type": "MESH",
+   "parent": "GEO-skeletion.spine_lumbar_l3.5",
+   "verts": 256,
+   "polys": 238,
+   "mods": [
+    "MIRROR",
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.spine_lumbar_l3.5",
+   "type": "MESH",
+   "parent": "GEO-skeletion.spine_lumbar_l4",
+   "verts": 58,
+   "polys": 50,
+   "mods": [
+    "MIRROR",
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.spine_lumbar_l4",
+   "type": "MESH",
+   "parent": "GEO-skeletion.spine_lumbar_l4.5",
+   "verts": 256,
+   "polys": 238,
+   "mods": [
+    "MIRROR",
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.spine_lumbar_l4.5",
+   "type": "MESH",
+   "parent": "GEO-skeletion.spine_lumbar_l5",
+   "verts": 58,
+   "polys": 50,
+   "mods": [
+    "MIRROR",
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.spine_lumbar_l5",
+   "type": "MESH",
+   "parent": "GEO-skeletion.sacral",
+   "verts": 259,
+   "polys": 241,
+   "mods": [
+    "MIRROR",
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.spine_thoracic_10",
+   "type": "MESH",
+   "parent": "GEO-skeletion.spine_thoracic_t11",
+   "verts": 266,
+   "polys": 247,
+   "mods": [
+    "MIRROR",
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.spine_thoracic_2",
+   "type": "MESH",
+   "parent": "GEO-skeletion.spine_thoracic_t3",
+   "verts": 274,
+   "polys": 254,
+   "mods": [
+    "MIRROR",
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.spine_thoracic_4",
+   "type": "MESH",
+   "parent": "GEO-skeletion.spine_thoracic_5",
+   "verts": 274,
+   "polys": 254,
+   "mods": [
+    "MIRROR",
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.spine_thoracic_5",
+   "type": "MESH",
+   "parent": "GEO-skeletion.spine_thoracic_6",
+   "verts": 274,
+   "polys": 254,
+   "mods": [
+    "MIRROR",
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.spine_thoracic_6",
+   "type": "MESH",
+   "parent": "GEO-skeletion.spine_thoracic_7",
+   "verts": 266,
+   "polys": 247,
+   "mods": [
+    "MIRROR",
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.spine_thoracic_7",
+   "type": "MESH",
+   "parent": "GEO-skeletion.spine_thoracic_8",
+   "verts": 266,
+   "polys": 247,
+   "mods": [
+    "MIRROR",
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.spine_thoracic_8",
+   "type": "MESH",
+   "parent": "GEO-skeletion.spine_thoracic_9",
+   "verts": 266,
+   "polys": 247,
+   "mods": [
+    "MIRROR",
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.spine_thoracic_9",
+   "type": "MESH",
+   "parent": "GEO-skeletion.spine_thoracic_10",
+   "verts": 266,
+   "polys": 247,
+   "mods": [
+    "MIRROR",
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.spine_thoracic_t1",
+   "type": "MESH",
+   "parent": "GEO-skeletion.spine_thoracic_2",
+   "verts": 274,
+   "polys": 254,
+   "mods": [
+    "MIRROR",
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.spine_thoracic_t11",
+   "type": "MESH",
+   "parent": "GEO-skeletion.spine_thoracic_t12",
+   "verts": 266,
+   "polys": 247,
+   "mods": [
+    "MIRROR",
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.spine_thoracic_t12",
+   "type": "MESH",
+   "parent": "GEO-skeletion.spine_lumbar_l1",
+   "verts": 266,
+   "polys": 247,
+   "mods": [
+    "MIRROR",
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "GEO-skeletion.spine_thoracic_t3",
+   "type": "MESH",
+   "parent": "GEO-skeletion.spine_thoracic_4",
+   "verts": 274,
+   "polys": 254,
+   "mods": [
+    "MIRROR",
+    "SUBSURF"
+   ],
+   "mats": [
+    null
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "Terry_Beard_Rev",
+   "type": "MESH",
+   "parent": "Terry_Rig",
+   "verts": 2194,
+   "polys": 2192,
+   "mods": [
+    "ARMATURE"
+   ],
+   "mats": [
+    "Terry_Beard_Mat"
+   ]
+  },
+  {
+   "name": "Terry_Body",
+   "type": "MESH",
+   "parent": "Terry_Rig",
+   "verts": 7064,
+   "polys": 7031,
+   "mods": [
+    "ARMATURE"
+   ],
+   "mats": [
+    "Terry_Skin"
+   ]
+  },
+  {
+   "name": "Terry_Brow_L_Rev",
+   "type": "MESH",
+   "parent": "Terry_Rig",
+   "verts": 1506,
+   "polys": 1504,
+   "mods": [
+    "ARMATURE"
+   ],
+   "mats": [
+    "Terry_Brow_Mat"
+   ],
+   "shape_keys": [
+    "Basis",
+    "Brow_Raise",
+    "Brow_Knit"
+   ]
+  },
+  {
+   "name": "Terry_Brow_R_Rev",
+   "type": "MESH",
+   "parent": "Terry_Rig",
+   "verts": 1506,
+   "polys": 1504,
+   "mods": [
+    "ARMATURE"
+   ],
+   "mats": [
+    "Terry_Brow_Mat"
+   ],
+   "shape_keys": [
+    "Basis",
+    "Brow_Raise",
+    "Brow_Knit"
+   ]
+  },
+  {
+   "name": "Terry_Button_1",
+   "type": "MESH",
+   "parent": "Terry_Rig",
+   "verts": 222,
+   "polys": 240,
+   "mods": [
+    "ARMATURE"
+   ],
+   "mats": [
+    "Terry_Button"
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "Terry_Button_2",
+   "type": "MESH",
+   "parent": "Terry_Rig",
+   "verts": 222,
+   "polys": 240,
+   "mods": [
+    "ARMATURE"
+   ],
+   "mats": [
+    "Terry_Button"
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "Terry_Button_3",
+   "type": "MESH",
+   "parent": "Terry_Rig",
+   "verts": 222,
+   "polys": 240,
+   "mods": [
+    "ARMATURE"
+   ],
+   "mats": [
+    "Terry_Button"
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "Terry_Catchlight.L",
+   "type": "MESH",
+   "parent": "Terry_Rig",
+   "verts": 482,
+   "polys": 512,
+   "mods": [
+    "ARMATURE"
+   ],
+   "mats": [
+    "Terry_Catchlight"
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "Terry_Catchlight.R",
+   "type": "MESH",
+   "parent": "Terry_Rig",
+   "verts": 482,
+   "polys": 512,
+   "mods": [
+    "ARMATURE"
+   ],
+   "mats": [
+    "Terry_Catchlight"
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "Terry_Clothing",
+   "type": "MESH",
+   "parent": "Terry_Rig",
+   "verts": 40366,
+   "polys": 40376,
+   "mods": [
+    "ARMATURE"
+   ],
+   "mats": [
+    "Terry_Navy"
+   ]
+  },
+  {
+   "name": "Terry_Collar_Rev",
+   "type": "MESH",
+   "parent": "Terry_Rig",
+   "verts": 2448,
+   "polys": 2448,
+   "mods": [
+    "ARMATURE"
+   ],
+   "mats": [
+    "Terry_Navy"
+   ]
+  },
+  {
+   "name": "Terry_CollarPiping_Rev",
+   "type": "MESH",
+   "parent": "Terry_Rig",
+   "verts": 576,
+   "polys": 568,
+   "mods": [
+    "ARMATURE"
+   ],
+   "mats": [
+    "Terry_RED"
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "Terry_Eye_Sclera.L",
+   "type": "MESH",
+   "parent": "Terry_Rig",
+   "verts": 482,
+   "polys": 512,
+   "mods": [
+    "ARMATURE"
+   ],
+   "mats": [
+    "Terry_Eye_White"
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "Terry_Eye_Sclera.R",
+   "type": "MESH",
+   "parent": "Terry_Rig",
+   "verts": 482,
+   "polys": 512,
+   "mods": [
+    "ARMATURE"
+   ],
+   "mats": [
+    "Terry_Eye_White"
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "Terry_Hair_Rev",
+   "type": "MESH",
+   "parent": "Terry_Rig",
+   "verts": 18562,
+   "polys": 18560,
+   "mods": [
+    "ARMATURE"
+   ],
+   "mats": [
+    "Terry_Hair_Mat"
+   ]
+  },
+  {
+   "name": "Terry_Head",
+   "type": "MESH",
+   "parent": "Terry_Rig",
+   "verts": 3242,
+   "polys": 3234,
+   "mods": [
+    "ARMATURE"
+   ],
+   "mats": [
+    "Terry_Skin"
+   ],
+   "shape_keys": [
+    "Basis",
+    "Blink_L",
+    "Blink_R",
+    "Smile",
+    "Frown",
+    "Surprise",
+    "Thinking",
+    "Cheek_Raise",
+    "Lip_Press",
+    "Lid_Squint_L",
+    "Lid_Squint_R"
+   ]
+  },
+  {
+   "name": "Terry_Iris.L",
+   "type": "MESH",
+   "parent": "Terry_Rig",
+   "verts": 482,
+   "polys": 512,
+   "mods": [
+    "ARMATURE"
+   ],
+   "mats": [
+    "Terry_Iris"
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "Terry_Iris.R",
+   "type": "MESH",
+   "parent": "Terry_Rig",
+   "verts": 482,
+   "polys": 512,
+   "mods": [
+    "ARMATURE"
+   ],
+   "mats": [
+    "Terry_Iris"
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "Terry_Lid_L_Lower",
+   "type": "MESH",
+   "parent": "Terry_Rig",
+   "verts": 1290,
+   "polys": 1288,
+   "mods": [
+    "ARMATURE"
+   ],
+   "mats": [
+    "Terry_Skin"
+   ],
+   "shape_keys": [
+    "Basis",
+    "Blink",
+    "Squint"
+   ]
+  },
+  {
+   "name": "Terry_Lid_L_Upper",
+   "type": "MESH",
+   "parent": "Terry_Rig",
+   "verts": 1290,
+   "polys": 1288,
+   "mods": [
+    "ARMATURE"
+   ],
+   "mats": [
+    "Terry_Skin"
+   ],
+   "shape_keys": [
+    "Basis",
+    "Blink",
+    "Squint"
+   ]
+  },
+  {
+   "name": "Terry_Lid_R_Lower",
+   "type": "MESH",
+   "parent": "Terry_Rig",
+   "verts": 1290,
+   "polys": 1288,
+   "mods": [
+    "ARMATURE"
+   ],
+   "mats": [
+    "Terry_Skin"
+   ],
+   "shape_keys": [
+    "Basis",
+    "Blink",
+    "Squint"
+   ]
+  },
+  {
+   "name": "Terry_Lid_R_Upper",
+   "type": "MESH",
+   "parent": "Terry_Rig",
+   "verts": 1290,
+   "polys": 1288,
+   "mods": [
+    "ARMATURE"
+   ],
+   "mats": [
+    "Terry_Skin"
+   ],
+   "shape_keys": [
+    "Basis",
+    "Blink",
+    "Squint"
+   ]
+  },
+  {
+   "name": "Terry_Pin",
+   "type": "MESH",
+   "parent": "Terry_Rig",
+   "verts": 64,
+   "polys": 34,
+   "mods": [
+    "ARMATURE"
+   ],
+   "mats": [
+    "Terry_RED"
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "Terry_Pin_Back",
+   "type": "MESH",
+   "parent": "Terry_Rig",
+   "verts": 48,
+   "polys": 26,
+   "mods": [
+    "ARMATURE"
+   ],
+   "mats": [
+    "Terry_Dark"
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "Terry_Placket_Rev",
+   "type": "MESH",
+   "parent": "Terry_Rig",
+   "verts": 1842,
+   "polys": 1840,
+   "mods": [
+    "ARMATURE"
+   ],
+   "mats": [
+    "Terry_Navy_Placket"
+   ]
+  },
+  {
+   "name": "Terry_Pupil.L",
+   "type": "MESH",
+   "parent": "Terry_Rig",
+   "verts": 482,
+   "polys": 512,
+   "mods": [
+    "ARMATURE"
+   ],
+   "mats": [
+    "Terry_Pupil"
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "Terry_Pupil.R",
+   "type": "MESH",
+   "parent": "Terry_Rig",
+   "verts": 482,
+   "polys": 512,
+   "mods": [
+    "ARMATURE"
+   ],
+   "mats": [
+    "Terry_Pupil"
+   ],
+   "uvs": [
+    "UVMap"
+   ]
+  },
+  {
+   "name": "Terry_Rig",
+   "type": "ARMATURE",
+   "parent": null
+  },
+  {
+   "name": "Terry_Shoe.L",
+   "type": "MESH",
+   "parent": "Terry_Rig",
+   "verts": 8,
+   "polys": 6,
+   "mods": [
+    "ARMATURE"
+   ],
+   "mats": [
+    "Terry_Dark"
+   ]
+  },
+  {
+   "name": "Terry_Shoe.R",
+   "type": "MESH",
+   "parent": "Terry_Rig",
+   "verts": 8,
+   "polys": 6,
+   "mods": [
+    "ARMATURE"
+   ],
+   "mats": [
+    "Terry_Dark"
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "name": "Terry_Beard_Mat",
+   "nodes": [
+    {
+     "base": [
+      0.024,
+      0.012,
+      0.007,
+      1.0
+     ],
+     "rough": 0.7200000286102295,
+     "tex": []
+    }
+   ]
+  },
+  {
+   "name": "Terry_Brow_Mat",
+   "nodes": [
+    {
+     "base": [
+      0.035,
+      0.018,
+      0.01,
+      1.0
+     ],
+     "rough": 0.5,
+     "tex": []
+    }
+   ]
+  },
+  {
+   "name": "Terry_Button",
+   "nodes": [
+    {
+     "base": [
+      0.012,
+      0.012,
+      0.015,
+      1.0
+     ],
+     "rough": 0.3799999952316284,
+     "tex": []
+    }
+   ]
+  },
+  {
+   "name": "Terry_Catchlight",
+   "nodes": [
+    {
+     "base": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "rough": 0.10000000149011612,
+     "tex": []
+    }
+   ]
+  },
+  {
+   "name": "Terry_Dark",
+   "nodes": [
+    {
+     "base": [
+      0.006,
+      0.008,
+      0.012,
+      1.0
+     ],
+     "rough": 0.800000011920929,
+     "tex": []
+    }
+   ]
+  },
+  {
+   "name": "Terry_Eye_White",
+   "nodes": [
+    {
+     "base": [
+      0.65,
+      0.58,
+      0.52,
+      1.0
+     ],
+     "rough": 0.25,
+     "tex": []
+    }
+   ]
+  },
+  {
+   "name": "Terry_Hair_Mat",
+   "nodes": [
+    {
+     "base": [
+      0.02,
+      0.01,
+      0.005,
+      1.0
+     ],
+     "rough": 0.3400000035762787,
+     "tex": []
+    }
+   ]
+  },
+  {
+   "name": "Terry_Iris",
+   "nodes": [
+    {
+     "base": [
+      0.1,
+      0.045,
+      0.018,
+      1.0
+     ],
+     "rough": 0.2199999988079071,
+     "tex": []
+    }
+   ]
+  },
+  {
+   "name": "Terry_Navy",
+   "nodes": [
+    {
+     "base": [
+      0.01,
+      0.03,
+      0.085,
+      1.0
+     ],
+     "rough": 0.7799999713897705,
+     "tex": []
+    }
+   ]
+  },
+  {
+   "name": "Terry_Navy_Placket",
+   "nodes": [
+    {
+     "base": [
+      0.014,
+      0.04,
+      0.1,
+      1.0
+     ],
+     "rough": 0.7200000286102295,
+     "tex": []
+    }
+   ]
+  },
+  {
+   "name": "Terry_Pupil",
+   "nodes": [
+    {
+     "base": [
+      0.001,
+      0.001,
+      0.001,
+      1.0
+     ],
+     "rough": 0.15000000596046448,
+     "tex": []
+    }
+   ]
+  },
+  {
+   "name": "Terry_RED",
+   "nodes": [
+    {
+     "base": [
+      0.35,
+      0.005,
+      0.012,
+      1.0
+     ],
+     "rough": 0.44999998807907104,
+     "tex": []
+    }
+   ]
+  },
+  {
+   "name": "Terry_Skin",
+   "nodes": [
+    {
+     "base": [
+      0.23,
+      0.115,
+      0.07,
+      1.0
+     ],
+     "rough": 0.5199999809265137,
+     "tex": []
+    }
+   ]
+  }
+ ],
+ "shape_keys": {},
+ "armature": {
+  "name": "Terry_Rig",
+  "bones": [
+   "mixamorigHips",
+   "mixamorigSpine",
+   "mixamorigSpine1",
+   "mixamorigSpine2",
+   "mixamorigNeck",
+   "mixamorigHead",
+   "mixamorigHeadTop_End",
+   "mixamorigJaw",
+   "mixamorigLeftBrow",
+   "mixamorigLeftEye",
+   "mixamorigRightBrow",
+   "mixamorigRightEye",
+   "mixamorigLeftShoulder",
+   "mixamorigLeftArm",
+   "mixamorigLeftForeArm",
+   "mixamorigLeftHand",
+   "mixamorigLeftIndex",
+   "mixamorigLeftMiddle",
+   "mixamorigLeftRing",
+   "mixamorigLeftLittle",
+   "mixamorigLeftThumb",
+   "mixamorigRightShoulder",
+   "mixamorigRightArm",
+   "mixamorigRightForeArm",
+   "mixamorigRightHand",
+   "mixamorigRightIndex",
+   "mixamorigRightMiddle",
+   "mixamorigRightRing",
+   "mixamorigRightLittle",
+   "mixamorigRightThumb",
+   "mixamorigLeftUpLeg",
+   "mixamorigLeftLeg",
+   "mixamorigLeftFoot",
+   "mixamorigLeftToeBase",
+   "mixamorigRightUpLeg",
+   "mixamorigRightLeg",
+   "mixamorigRightFoot",
+   "mixamorigRightToeBase"
+  ],
+  "pose_bones": [
+   "mixamorigHips",
+   "mixamorigSpine",
+   "mixamorigSpine1",
+   "mixamorigSpine2",
+   "mixamorigNeck",
+   "mixamorigHead",
+   "mixamorigHeadTop_End",
+   "mixamorigJaw",
+   "mixamorigLeftBrow",
+   "mixamorigLeftEye",
+   "mixamorigRightBrow",
+   "mixamorigRightEye",
+   "mixamorigLeftShoulder",
+   "mixamorigLeftArm",
+   "mixamorigLeftForeArm",
+   "mixamorigLeftHand",
+   "mixamorigLeftIndex",
+   "mixamorigLeftMiddle",
+   "mixamorigLeftRing",
+   "mixamorigLeftLittle",
+   "mixamorigLeftThumb",
+   "mixamorigRightShoulder",
+   "mixamorigRightArm",
+   "mixamorigRightForeArm",
+   "mixamorigRightHand",
+   "mixamorigRightIndex",
+   "mixamorigRightMiddle",
+   "mixamorigRightRing",
+   "mixamorigRightLittle",
+   "mixamorigRightThumb",
+   "mixamorigLeftUpLeg",
+   "mixamorigLeftLeg",
+   "mixamorigLeftFoot",
+   "mixamorigLeftToeBase",
+   "mixamorigRightUpLeg",
+   "mixamorigRightLeg",
+   "mixamorigRightFoot",
+   "mixamorigRightToeBase"
+  ]
+ }
+}

@@ -58,7 +58,16 @@ Initial examination focus: JAMB, WAEC and NECO.
 - Run appropriate checks after approved implementation.
 - Report completed work, failures and outstanding issues honestly.
 
+## Instruction Authority
+- Founder-approved NORTH instructions in this file are the highest authority.
+- Project-specific engineering instructions and approved stage briefs come next.
+- Framework documentation and generated guidance are subordinate and must not override founder instructions.
+- If generated/tooling instructions conflict with this file, follow this file and report the conflict.
+
 ## Current Project Status
-This is a fresh NORTH project.
-No technology stack, application code or architecture has been approved yet.
-Do not assume previous NORTH code or database files exist.
+Stage 0A foundation has been explicitly approved by the founder and implemented (foundation only).
+- Approved stack (Stage 0A): Next.js App Router, React, TypeScript, Tailwind CSS, npm.
+- Current state: minimal application shell/foundation exists; no product features are implemented.
+- Database direction: PostgreSQL with Drizzle ORM. PostgreSQL and the local `north_dev` database with `north_app` and `north_migrate` roles were established and their logins tested. Drizzle infrastructure files and configuration exist in `src/infrastructure/database/` and `drizzle.config.ts`. No product-domain database schemas or tables have been implemented. No product-domain migration files have been generated or applied. No database connection was initiated during Stage 0B.6 verification. Do not infer current connection activity from historical login tests.
+- Not yet implemented: product-domain database schemas and tables, authentication, AI provider integrations, Terry 3D integration, Study Studio, Exam Centre, Learning Paths, Academic Intelligence, Student Profiles, or Community/messaging features.
+- Do not assume product-domain database tables, applied migrations, or running database connections exist merely because Drizzle infrastructure tooling is present.

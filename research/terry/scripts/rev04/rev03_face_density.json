@@ -1,0 +1,37 @@
+﻿{
+ "face": {
+  "n": 5932,
+  "median_edge": 0.0052,
+  "p90_edge": 0.012,
+  "median_area": 3.102e-05,
+  "p90_area": 0.00020735
+ },
+ "jaw": {
+  "n": 463,
+  "median_edge": 0.0117,
+  "p90_edge": 0.0219,
+  "median_area": 0.00024099,
+  "p90_area": 0.00043903
+ },
+ "scalp": {
+  "n": 590,
+  "median_edge": 0.0093,
+  "p90_edge": 0.0204,
+  "median_area": 0.00010413,
+  "p90_area": 0.00053502
+ },
+ "neck": {
+  "n": 163,
+  "median_edge": 0.0165,
+  "p90_edge": 0.0245,
+  "median_area": 0.00034092,
+  "p90_area": 0.00071942
+ },
+ "all": {
+  "n": 6474,
+  "median_edge": 0.0055,
+  "p90_edge": 0.0163,
+  "median_area": 3.277e-05,
+  "p90_area": 0.00027823
+ }
+}

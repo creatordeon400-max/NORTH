@@ -1,0 +1,79 @@
+﻿{
+ "Terry_Head": {
+  "verts": 3242,
+  "polys": 3234,
+  "edge_len_p10": 0.0026,
+  "median": 0.0055,
+  "p90": 0.0163,
+  "max": 0.0852,
+  "area_p10": 9e-06,
+  "median_area": 3.3e-05,
+  "max_area": 0.010044
+ },
+ "Terry_Body": {
+  "verts": 7064,
+  "polys": 7031,
+  "edge_len_p10": 0.0046,
+  "median": 0.0108,
+  "p90": 0.0262,
+  "max": 0.0573,
+  "area_p10": 2e-05,
+  "median_area": 0.000102,
+  "max_area": 0.011904
+ },
+ "Terry_Hair_Rev": {
+  "verts": 18562,
+  "polys": 18560,
+  "edge_len_p10": 0.001,
+  "median": 0.0022,
+  "p90": 0.0033,
+  "max": 0.0045,
+  "area_p10": 1e-06,
+  "median_area": 5e-06,
+  "max_area": 1.2e-05
+ },
+ "Terry_Beard_Rev": {
+  "verts": 2194,
+  "polys": 2192,
+  "edge_len_p10": 0.0015,
+  "median": 0.0031,
+  "p90": 0.0043,
+  "max": 0.0059,
+  "area_p10": 3e-06,
+  "median_area": 9e-06,
+  "max_area": 2.5e-05
+ },
+ "Terry_Clothing": {
+  "verts": 40366,
+  "polys": 40376,
+  "edge_len_p10": 0.0,
+  "median": 0.0073,
+  "p90": 0.0262,
+  "max": 0.2374,
+  "area_p10": 0.0,
+  "median_area": 0.0,
+  "max_area": 0.0136
+ },
+ "Terry_Eye_Sclera.L": {
+  "verts": 482,
+  "polys": 512,
+  "edge_len_p10": 0.0009,
+  "median": 0.0022,
+  "p90": 0.0024,
+  "max": 0.0025,
+  "area_p10": 0.0,
+  "median_area": 4e-06,
+  "max_area": 6e-06
+ },
+ "Terry_Lid_L_Upper": {
+  "verts": 1290,
+  "polys": 1288,
+  "edge_len_p10": 0.0004,
+  "median": 0.0004,
+  "p90": 0.001,
+  "max": 0.001,
+  "area_p10": 0.0,
+  "median_area": 0.0,
+  "max_area": 0.0
+ }
+}

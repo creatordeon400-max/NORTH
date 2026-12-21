@@ -1,0 +1,10 @@
+Human Base Meshes bundle v1.4.1
+Source: https://demo.blender.org/asset-bundles/human-base-meshes/
+Local asset: source/human_base_meshes_bundle.blend
+
+License note:
+The Human Base Meshes demo page marks the bundle CC0. The developer documentation describes the content as CC-BY-SA 4.0. This is an official Blender anatomical base-mesh asset, not a third-party character. It was assembled, modified, rigged, outfitted, shaded and animated by NORTH for Terry.
+
+No third-party character geometry or textures were copied. The base is an anatomical foundation; Terry's face styling, hair, eyebrows, navy teaching outfit, red NORTH pin, shoes, rig, facial controls and animations are NORTH's original work.
+
+Before commercial distribution, verify the applicable license with the Blender asset bundle page and retain attribution.

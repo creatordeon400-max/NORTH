@@ -1,0 +1,211 @@
+﻿{
+ "Terry_Eye_Sclera.L": {
+  "verts": 482,
+  "polys": 512,
+  "bounds": [
+   -0.0705,
+   -0.1162,
+   1.5625,
+   -0.0455,
+   -0.0957,
+   1.5875
+  ],
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "materials": [
+   "Terry_Eye_White"
+  ]
+ },
+ "Terry_Iris.L": {
+  "verts": 482,
+  "polys": 512,
+  "bounds": [
+   -0.0648,
+   -0.1164,
+   1.5682,
+   -0.0512,
+   -0.1116,
+   1.5818
+  ],
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "materials": [
+   "Terry_Iris"
+  ]
+ },
+ "Terry_Pupil.L": {
+  "verts": 482,
+  "polys": 512,
+  "bounds": [
+   -0.0618,
+   -0.1166,
+   1.5712,
+   -0.0542,
+   -0.1144,
+   1.5788
+  ],
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "materials": [
+   "Terry_Pupil"
+  ]
+ },
+ "Terry_Catchlight.L": {
+  "verts": 482,
+  "polys": 512,
+  "bounds": [
+   -0.0626,
+   -0.1198,
+   1.5762,
+   -0.0594,
+   -0.1178,
+   1.5794
+  ],
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "materials": [
+   "Terry_Catchlight"
+  ]
+ },
+ "Terry_Eye_Sclera.R": {
+  "verts": 482,
+  "polys": 512,
+  "bounds": [
+   0.0455,
+   -0.1162,
+   1.5625,
+   0.0705,
+   -0.0957,
+   1.5875
+  ],
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "materials": [
+   "Terry_Eye_White"
+  ]
+ },
+ "Terry_Iris.R": {
+  "verts": 482,
+  "polys": 512,
+  "bounds": [
+   0.0512,
+   -0.1164,
+   1.5682,
+   0.0648,
+   -0.1116,
+   1.5818
+  ],
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "materials": [
+   "Terry_Iris"
+  ]
+ },
+ "Terry_Pupil.R": {
+  "verts": 482,
+  "polys": 512,
+  "bounds": [
+   0.0542,
+   -0.1166,
+   1.5712,
+   0.0618,
+   -0.1144,
+   1.5788
+  ],
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "materials": [
+   "Terry_Pupil"
+  ]
+ },
+ "Terry_Catchlight.R": {
+  "verts": 482,
+  "polys": 512,
+  "bounds": [
+   0.0594,
+   -0.1198,
+   1.5762,
+   0.0626,
+   -0.1178,
+   1.5794
+  ],
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "materials": [
+   "Terry_Catchlight"
+  ]
+ },
+ "Terry_Lid_L_Upper": {
+  "verts": 1290,
+  "polys": 1288,
+  "bounds": [
+   -0.1459,
+   -0.1218,
+   1.5744,
+   -0.1031,
+   -0.1206,
+   1.5912
+  ],
+  "shape_keys": [
+   "Basis",
+   "Blink",
+   "Squint"
+  ]
+ },
+ "Terry_Lid_L_Lower": {
+  "verts": 1290,
+  "polys": 1288,
+  "bounds": [
+   -0.1459,
+   -0.1218,
+   1.5688,
+   -0.1031,
+   -0.1206,
+   1.5856
+  ],
+  "shape_keys": [
+   "Basis",
+   "Blink",
+   "Squint"
+  ]
+ },
+ "Terry_Lid_R_Upper": {
+  "verts": 1290,
+  "polys": 1288,
+  "bounds": [
+   0.1031,
+   -0.1218,
+   1.5744,
+   0.1459,
+   -0.1206,
+   1.5912
+  ],
+  "shape_keys": [
+   "Basis",
+   "Blink",
+   "Squint"
+  ]
+ },
+ "Terry_Lid_R_Lower": {
+  "verts": 1290,
+  "polys": 1288,
+  "bounds": [
+   0.1031,
+   -0.1218,
+   1.5688,
+   0.1459,
+   -0.1206,
+   1.5856
+  ],
+  "shape_keys": [
+   "Basis",
+   "Blink",
+   "Squint"
+  ]
+ },
+ "head_boundary_edges": 0,
+ "head_nonmanifold_edges": 0,
+ "Terry_Iris.L_distance_to_sclera": 0.00051,
+ "Terry_Pupil.L_distance_to_sclera": 0.00021,
+ "Terry_Catchlight.L_distance_to_sclera": 0.00339
+}

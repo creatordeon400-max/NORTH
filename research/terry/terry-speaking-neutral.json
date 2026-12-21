@@ -1,0 +1,34 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Viewer: https://three.ws/viewer?src=https%3A%2F%2Fthree.ws%2Fcdn%2Fpersonas%2Fpersona_X6EbOBhPRU05H_Jz6iVt.glb&title=Terry\nGLB: https://three.ws/cdn/personas/persona_X6EbOBhPRU05H_Jz6iVt.glb\nPoster PNG: https://three.ws/api/render/glb?glbUrl=https%3A%2F%2Fthree.ws%2Fcdn%2Fpersonas%2Fpersona_X6EbOBhPRU05H_Jz6iVt.glb&width=1024&height=1024\nEmbed HTML: <script type=\"module\" src=\"https://three.ws/agent-3d/1.5.3/agent-3d.js\" integrity=\"sha384-Kx2o1oxhJdGzON9574LO9bS1bQPng7vNq72jieKgr8bOYndg601OJnR9pwoSfkZ6\" crossorigin=\"anonymous\" ></script> <agent-3d body=\"https://three.ws/cdn/personas/persona_X6EbOBhPRU05H_Jz6iVt.glb\" mode=\"section\" style=\"width:100%;height:420px;display:block\" ></agent-3d>\nTerry says it with a neutral expression. Show the attached view: the body lip-syncs the reply and emotes."
+    },
+    {
+      "type": "resource",
+      "resource": {
+        "uri": "https://three.ws/embodiment/embed?persona=persona_X6EbOBhPRU05H_Jz6iVt&glb=https%3A%2F%2Fthree.ws%2Fcdn%2Fpersonas%2Fpersona_X6EbOBhPRU05H_Jz6iVt.glb&name=Terry&state=speaking&text=Hello.+I%27m+Terry.+Ready+to+learn%3F&emotion=neutral&intensity=0.85",
+        "mimeType": "text/html",
+        "text": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Terry — live</title><style>html,body{margin:0;height:100%;background:transparent}.wrap{position:relative;width:100%;height:480px;border-radius:16px;overflow:hidden;background:radial-gradient(120% 120% at 50% 0%,#1a1a24 0%,#0c0c12 70%)}iframe{width:100%;height:100%;border:0;display:block}.fb{position:absolute;inset:auto 0 0 0;padding:8px 12px;font:600 12px system-ui;color:#cbd5e1;text-align:center}.fb a{color:#a78bfa}</style></head><body><div class=\"wrap\"><iframe title=\"Terry live avatar\" src=\"https://three.ws/embodiment/embed?persona=persona_X6EbOBhPRU05H_Jz6iVt&amp;glb=https%3A%2F%2Fthree.ws%2Fcdn%2Fpersonas%2Fpersona_X6EbOBhPRU05H_Jz6iVt.glb&amp;name=Terry&amp;state=speaking&amp;text=Hello.+I%27m+Terry.+Ready+to+learn%3F&amp;emotion=neutral&amp;intensity=0.85\" allow=\"autoplay\" sandbox=\"allow-scripts allow-same-origin allow-popups\"></iframe><noscript class=\"fb\">Open <a href=\"https://three.ws/embodiment/embed?persona=persona_X6EbOBhPRU05H_Jz6iVt&amp;glb=https%3A%2F%2Fthree.ws%2Fcdn%2Fpersonas%2Fpersona_X6EbOBhPRU05H_Jz6iVt.glb&amp;name=Terry&amp;state=speaking&amp;text=Hello.+I%27m+Terry.+Ready+to+learn%3F&amp;emotion=neutral&amp;intensity=0.85\">Terry</a> in a browser.</noscript></div></body></html>",
+        "_meta": {
+          "openai/outputTemplate": "https://three.ws/embodiment/embed?persona=persona_X6EbOBhPRU05H_Jz6iVt&glb=https%3A%2F%2Fthree.ws%2Fcdn%2Fpersonas%2Fpersona_X6EbOBhPRU05H_Jz6iVt.glb&name=Terry&state=speaking&text=Hello.+I%27m+Terry.+Ready+to+learn%3F&emotion=neutral&intensity=0.85"
+        }
+      }
+    }
+  ],
+  "structuredContent": {
+    "persona_id": "persona_X6EbOBhPRU05H_Jz6iVt",
+    "name": "Terry",
+    "glb_url": "https://three.ws/cdn/personas/persona_X6EbOBhPRU05H_Jz6iVt.glb",
+    "viewer_url": "https://three.ws/viewer?src=https%3A%2F%2Fthree.ws%2Fcdn%2Fpersonas%2Fpersona_X6EbOBhPRU05H_Jz6iVt.glb&title=Terry",
+    "poster_png_url": "https://three.ws/api/render/glb?glbUrl=https%3A%2F%2Fthree.ws%2Fcdn%2Fpersonas%2Fpersona_X6EbOBhPRU05H_Jz6iVt.glb&width=1024&height=1024",
+    "embed_html": "<script\n  type=\"module\"\n  src=\"https://three.ws/agent-3d/1.5.3/agent-3d.js\"\n  integrity=\"sha384-Kx2o1oxhJdGzON9574LO9bS1bQPng7vNq72jieKgr8bOYndg601OJnR9pwoSfkZ6\"\n  crossorigin=\"anonymous\"\n></script>\n\n<agent-3d\n  body=\"https://three.ws/cdn/personas/persona_X6EbOBhPRU05H_Jz6iVt.glb\"\n  mode=\"section\"\n  style=\"width:100%;height:420px;display:block\"\n></agent-3d>",
+    "text": "Hello. I'm Terry. Ready to learn?",
+    "emotion": "neutral",
+    "intensity": 0.85,
+    "gesture": null,
+    "turn_count": 1,
+    "status": "spoken",
+    "embed_url": "https://three.ws/embodiment/embed?persona=persona_X6EbOBhPRU05H_Jz6iVt&glb=https%3A%2F%2Fthree.ws%2Fcdn%2Fpersonas%2Fpersona_X6EbOBhPRU05H_Jz6iVt.glb&name=Terry&state=speaking&text=Hello.+I%27m+Terry.+Ready+to+learn%3F&emotion=neutral&intensity=0.85"
+  }
+}

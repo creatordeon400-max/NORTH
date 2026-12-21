@@ -1,0 +1,15 @@
+{
+  "$schema": "https://app.kilo.ai/config.json",
+  "mcp": {
+    "mobbin": {
+      "type": "remote",
+      "url": "https://api.mobbin.com/mcp",
+      "enabled": true
+    },
+    "three-ws-studio": {
+      "type": "remote",
+      "url": "https://three.ws/api/mcp-studio",
+      "enabled": true
+    }
+  }
+}

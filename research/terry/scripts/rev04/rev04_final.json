@@ -1,0 +1,657 @@
+﻿{
+ "objects": [
+  {
+   "name": "Terry_Beard_Rev",
+   "verts": 37468,
+   "polys": 37480,
+   "mats": [
+    "Terry_Beard_Mat"
+   ],
+   "mods": [
+    "ARMATURE"
+   ],
+   "groups": 3,
+   "sk": []
+  },
+  {
+   "name": "Terry_Body",
+   "verts": 7064,
+   "polys": 7031,
+   "mats": [
+    "Terry_Skin"
+   ],
+   "mods": [
+    "ARMATURE"
+   ],
+   "groups": 38,
+   "sk": []
+  },
+  {
+   "name": "Terry_Brow_L_Rev",
+   "verts": 1506,
+   "polys": 1504,
+   "mats": [
+    "Terry_Brow_Mat"
+   ],
+   "mods": [
+    "ARMATURE"
+   ],
+   "groups": 1,
+   "sk": [
+    "Basis",
+    "Brow_Raise",
+    "Brow_Knit"
+   ]
+  },
+  {
+   "name": "Terry_Brow_R_Rev",
+   "verts": 1506,
+   "polys": 1504,
+   "mats": [
+    "Terry_Brow_Mat"
+   ],
+   "mods": [
+    "ARMATURE"
+   ],
+   "groups": 1,
+   "sk": [
+    "Basis",
+    "Brow_Raise",
+    "Brow_Knit"
+   ]
+  },
+  {
+   "name": "Terry_Button_120",
+   "verts": 482,
+   "polys": 512,
+   "mats": [
+    "Terry_Button"
+   ],
+   "mods": [
+    "ARMATURE"
+   ],
+   "groups": 2,
+   "sk": []
+  },
+  {
+   "name": "Terry_Button_200",
+   "verts": 482,
+   "polys": 512,
+   "mats": [
+    "Terry_Button"
+   ],
+   "mods": [
+    "ARMATURE"
+   ],
+   "groups": 2,
+   "sk": []
+  },
+  {
+   "name": "Terry_Button_280",
+   "verts": 482,
+   "polys": 512,
+   "mats": [
+    "Terry_Button"
+   ],
+   "mods": [
+    "ARMATURE"
+   ],
+   "groups": 2,
+   "sk": []
+  },
+  {
+   "name": "Terry_Clothing",
+   "verts": 40366,
+   "polys": 40376,
+   "mats": [
+    "Terry_Navy"
+   ],
+   "mods": [
+    "ARMATURE"
+   ],
+   "groups": 38,
+   "sk": []
+  },
+  {
+   "name": "Terry_Collar_Rev",
+   "verts": 2448,
+   "polys": 2448,
+   "mats": [
+    "Terry_Navy"
+   ],
+   "mods": [
+    "ARMATURE"
+   ],
+   "groups": 1,
+   "sk": []
+  },
+  {
+   "name": "Terry_CollarPiping_Rev",
+   "verts": 864,
+   "polys": 864,
+   "mats": [
+    "Terry_RED"
+   ],
+   "mods": [
+    "ARMATURE"
+   ],
+   "groups": 2,
+   "sk": []
+  },
+  {
+   "name": "Terry_Eye_Sclera.L",
+   "verts": 482,
+   "polys": 512,
+   "mats": [
+    "Terry_Eye_White"
+   ],
+   "mods": [
+    "ARMATURE"
+   ],
+   "groups": 1,
+   "sk": []
+  },
+  {
+   "name": "Terry_Eye_Sclera.R",
+   "verts": 482,
+   "polys": 512,
+   "mats": [
+    "Terry_Eye_White"
+   ],
+   "mods": [
+    "ARMATURE"
+   ],
+   "groups": 1,
+   "sk": []
+  },
+  {
+   "name": "Terry_Hair_Rev",
+   "verts": 4874,
+   "polys": 4872,
+   "mats": [
+    "Terry_Hair_Mat"
+   ],
+   "mods": [
+    "ARMATURE"
+   ],
+   "groups": 3,
+   "sk": []
+  },
+  {
+   "name": "Terry_Head",
+   "verts": 12950,
+   "polys": 12948,
+   "mats": [
+    "Terry_Skin"
+   ],
+   "mods": [
+    "ARMATURE"
+   ],
+   "groups": 38,
+   "sk": [
+    "Basis",
+    "Blink_L",
+    "Blink_R",
+    "Smile",
+    "Frown",
+    "Surprise",
+    "Thinking",
+    "Cheek_Raise",
+    "Lip_Press",
+    "Lid_Squint_L",
+    "Lid_Squint_R"
+   ]
+  },
+  {
+   "name": "Terry_Iris.L",
+   "verts": 482,
+   "polys": 512,
+   "mats": [
+    "Terry_Iris"
+   ],
+   "mods": [
+    "ARMATURE"
+   ],
+   "groups": 1,
+   "sk": []
+  },
+  {
+   "name": "Terry_Iris.R",
+   "verts": 482,
+   "polys": 512,
+   "mats": [
+    "Terry_Iris"
+   ],
+   "mods": [
+    "ARMATURE"
+   ],
+   "groups": 1,
+   "sk": []
+  },
+  {
+   "name": "Terry_Lid_L_Lower",
+   "verts": 5394,
+   "polys": 5392,
+   "mats": [],
+   "mods": [],
+   "groups": 1,
+   "sk": [
+    "Basis",
+    "Blink",
+    "Squint"
+   ]
+  },
+  {
+   "name": "Terry_Lid_L_Upper",
+   "verts": 5394,
+   "polys": 5392,
+   "mats": [],
+   "mods": [],
+   "groups": 1,
+   "sk": [
+    "Basis",
+    "Blink",
+    "Squint"
+   ]
+  },
+  {
+   "name": "Terry_Lid_R_Lower",
+   "verts": 5394,
+   "polys": 5392,
+   "mats": [],
+   "mods": [],
+   "groups": 1,
+   "sk": [
+    "Basis",
+    "Blink",
+    "Squint"
+   ]
+  },
+  {
+   "name": "Terry_Lid_R_Upper",
+   "verts": 5394,
+   "polys": 5392,
+   "mats": [],
+   "mods": [],
+   "groups": 1,
+   "sk": [
+    "Basis",
+    "Blink",
+    "Squint"
+   ]
+  },
+  {
+   "name": "Terry_Pin",
+   "verts": 482,
+   "polys": 512,
+   "mats": [
+    "Terry_RED"
+   ],
+   "mods": [
+    "ARMATURE"
+   ],
+   "groups": 1,
+   "sk": []
+  },
+  {
+   "name": "Terry_Pin_Back",
+   "verts": 482,
+   "polys": 512,
+   "mats": [
+    "Terry_Dark"
+   ],
+   "mods": [
+    "ARMATURE"
+   ],
+   "groups": 1,
+   "sk": []
+  },
+  {
+   "name": "Terry_Placket_Rev",
+   "verts": 8658,
+   "polys": 8656,
+   "mats": [
+    "Terry_Navy_Placket"
+   ],
+   "mods": [
+    "ARMATURE"
+   ],
+   "groups": 2,
+   "sk": []
+  },
+  {
+   "name": "Terry_Pocket_L",
+   "verts": 2850,
+   "polys": 2848,
+   "mats": [
+    "Terry_Navy_Pocket"
+   ],
+   "mods": [
+    "ARMATURE"
+   ],
+   "groups": 2,
+   "sk": []
+  },
+  {
+   "name": "Terry_Pocket_R",
+   "verts": 2850,
+   "polys": 2848,
+   "mats": [
+    "Terry_Navy_Pocket"
+   ],
+   "mods": [
+    "ARMATURE"
+   ],
+   "groups": 2,
+   "sk": []
+  },
+  {
+   "name": "Terry_Pupil.L",
+   "verts": 482,
+   "polys": 512,
+   "mats": [
+    "Terry_Pupil"
+   ],
+   "mods": [
+    "ARMATURE"
+   ],
+   "groups": 1,
+   "sk": []
+  },
+  {
+   "name": "Terry_Pupil.R",
+   "verts": 482,
+   "polys": 512,
+   "mats": [
+    "Terry_Pupil"
+   ],
+   "mods": [
+    "ARMATURE"
+   ],
+   "groups": 1,
+   "sk": []
+  },
+  {
+   "name": "Terry_Shoe.L",
+   "verts": 8,
+   "polys": 6,
+   "mats": [
+    "Terry_Dark"
+   ],
+   "mods": [
+    "ARMATURE"
+   ],
+   "groups": 38,
+   "sk": []
+  },
+  {
+   "name": "Terry_Shoe.R",
+   "verts": 8,
+   "polys": 6,
+   "mats": [
+    "Terry_Dark"
+   ],
+   "mods": [
+    "ARMATURE"
+   ],
+   "groups": 38,
+   "sk": []
+  },
+  {
+   "name": "Terry_Stitch_Placket_L",
+   "verts": 1248,
+   "polys": 780,
+   "mats": [
+    "Terry_Thread"
+   ],
+   "mods": [
+    "ARMATURE"
+   ],
+   "groups": 2,
+   "sk": []
+  },
+  {
+   "name": "Terry_Stitch_Placket_R",
+   "verts": 1264,
+   "polys": 790,
+   "mats": [
+    "Terry_Thread"
+   ],
+   "mods": [
+    "ARMATURE"
+   ],
+   "groups": 2,
+   "sk": []
+  },
+  {
+   "name": "Terry_Stitch_Pocket_L",
+   "verts": 240,
+   "polys": 150,
+   "mats": [
+    "Terry_Thread"
+   ],
+   "mods": [
+    "ARMATURE"
+   ],
+   "groups": 2,
+   "sk": []
+  },
+  {
+   "name": "Terry_Stitch_Pocket_R",
+   "verts": 240,
+   "polys": 150,
+   "mats": [
+    "Terry_Thread"
+   ],
+   "mods": [
+    "ARMATURE"
+   ],
+   "groups": 2,
+   "sk": []
+  },
+  {
+   "name": "Terry_Stitch_Waist",
+   "verts": 3312,
+   "polys": 2070,
+   "mats": [
+    "Terry_Thread"
+   ],
+   "mods": [
+    "ARMATURE"
+   ],
+   "groups": 2,
+   "sk": []
+  },
+  {
+   "name": "Terry_WaistSeam",
+   "verts": 640,
+   "polys": 640,
+   "mats": [
+    "Terry_Navy_Seam"
+   ],
+   "mods": [
+    "ARMATURE"
+   ],
+   "groups": 2,
+   "sk": []
+  }
+ ],
+ "materials": [
+  {
+   "name": "Terry_Beard_Mat",
+   "nodes": 9
+  },
+  {
+   "name": "Terry_Brow_Mat",
+   "nodes": 7
+  },
+  {
+   "name": "Terry_Button",
+   "nodes": 2
+  },
+  {
+   "name": "Terry_Catchlight",
+   "nodes": 2
+  },
+  {
+   "name": "Terry_Dark",
+   "nodes": 2
+  },
+  {
+   "name": "Terry_Eye_White",
+   "nodes": 7
+  },
+  {
+   "name": "Terry_Hair_Mat",
+   "nodes": 9
+  },
+  {
+   "name": "Terry_Iris",
+   "nodes": 13
+  },
+  {
+   "name": "Terry_Navy",
+   "nodes": 7
+  },
+  {
+   "name": "Terry_Navy_Placket",
+   "nodes": 5
+  },
+  {
+   "name": "Terry_Navy_Pocket",
+   "nodes": 5
+  },
+  {
+   "name": "Terry_Navy_Seam",
+   "nodes": 5
+  },
+  {
+   "name": "Terry_Pupil",
+   "nodes": 2
+  },
+  {
+   "name": "Terry_RED",
+   "nodes": 2
+  },
+  {
+   "name": "Terry_Skin",
+   "nodes": 11
+  },
+  {
+   "name": "Terry_Thread",
+   "nodes": 2
+  }
+ ],
+ "animations": [
+  {
+   "owner": "rig",
+   "track": "Idle",
+   "action": "Idle",
+   "frames": [
+    1.0,
+    40.0
+   ],
+   "mute": false
+  },
+  {
+   "owner": "rig",
+   "track": "Wave_Rev",
+   "action": "Wave_Rev",
+   "frames": [
+    1.0,
+    48.0
+   ],
+   "mute": false
+  },
+  {
+   "owner": "rig",
+   "track": "Eye_Move",
+   "action": "Eye_Move_Rev03",
+   "frames": [
+    1.0,
+    48.0
+   ],
+   "mute": false
+  },
+  {
+   "owner": "rig",
+   "track": "Talk_Prototype",
+   "action": "Talk_Prototype_Rev03",
+   "frames": [
+    1.0,
+    48.0
+   ],
+   "mute": false
+  },
+  {
+   "owner": "Terry_Head",
+   "track": "Expressions_Rev03",
+   "action": "Expr_Head_Rev03",
+   "frames": [
+    1.0,
+    96.0
+   ],
+   "mute": false
+  },
+  {
+   "owner": "Terry_Lid_L_Upper",
+   "track": "Expressions_Rev03",
+   "action": "Expr_Terry_Lid_L_Upper_Rev03",
+   "frames": [
+    1.0,
+    96.0
+   ],
+   "mute": false
+  },
+  {
+   "owner": "Terry_Lid_L_Lower",
+   "track": "Expressions_Rev03",
+   "action": "Expr_Terry_Lid_L_Lower_Rev03",
+   "frames": [
+    1.0,
+    96.0
+   ],
+   "mute": false
+  },
+  {
+   "owner": "Terry_Lid_R_Upper",
+   "track": "Expressions_Rev03",
+   "action": "Expr_Terry_Lid_R_Upper_Rev03",
+   "frames": [
+    1.0,
+    96.0
+   ],
+   "mute": false
+  },
+  {
+   "owner": "Terry_Lid_R_Lower",
+   "track": "Expressions_Rev03",
+   "action": "Expr_Terry_Lid_R_Lower_Rev03",
+   "frames": [
+    1.0,
+    96.0
+   ],
+   "mute": false
+  },
+  {
+   "owner": "Terry_Brow_L_Rev",
+   "track": "Expressions_Rev03",
+   "action": "Expr_Terry_Brow_L_Rev_Rev03",
+   "frames": [
+    1.0,
+    96.0
+   ],
+   "mute": false
+  },
+  {
+   "owner": "Terry_Brow_R_Rev",
+   "track": "Expressions_Rev03",
+   "action": "Expr_Terry_Brow_R_Rev_Rev03",
+   "frames": [
+    1.0,
+    96.0
+   ],
+   "mute": false
+  }
+ ]
+}

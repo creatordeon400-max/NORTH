@@ -1,0 +1,283 @@
+﻿{
+ "bones": [
+  {
+   "name": "mixamorigNeck",
+   "head": [
+    0.0,
+    0.0,
+    1.42
+   ],
+   "tail": [
+    0.0,
+    0.0,
+    1.5
+   ],
+   "parent": "mixamorigSpine2"
+  },
+  {
+   "name": "mixamorigHead",
+   "head": [
+    0.0,
+    0.0,
+    1.5
+   ],
+   "tail": [
+    0.0,
+    0.0,
+    1.66
+   ],
+   "parent": "mixamorigNeck"
+  },
+  {
+   "name": "mixamorigHeadTop_End",
+   "head": [
+    0.0,
+    0.0,
+    1.66
+   ],
+   "tail": [
+    0.0,
+    0.0,
+    1.72
+   ],
+   "parent": "mixamorigHead"
+  },
+  {
+   "name": "mixamorigJaw",
+   "head": [
+    0.0,
+    -0.03,
+    1.45
+   ],
+   "tail": [
+    0.0,
+    -0.03,
+    1.37
+   ],
+   "parent": "mixamorigHead"
+  },
+  {
+   "name": "mixamorigLeftBrow",
+   "head": [
+    -0.06,
+    -0.14,
+    1.63
+   ],
+   "tail": [
+    -0.02,
+    -0.15,
+    1.64
+   ],
+   "parent": "mixamorigHead"
+  },
+  {
+   "name": "mixamorigLeftEye",
+   "head": [
+    -0.058,
+    -0.106,
+    1.575
+   ],
+   "tail": [
+    -0.058,
+    -0.136,
+    1.565
+   ],
+   "parent": "mixamorigHead"
+  },
+  {
+   "name": "mixamorigRightBrow",
+   "head": [
+    0.06,
+    -0.14,
+    1.63
+   ],
+   "tail": [
+    0.02,
+    -0.15,
+    1.64
+   ],
+   "parent": "mixamorigHead"
+  },
+  {
+   "name": "mixamorigRightEye",
+   "head": [
+    0.058,
+    -0.106,
+    1.575
+   ],
+   "tail": [
+    0.058,
+    -0.136,
+    1.565
+   ],
+   "parent": "mixamorigHead"
+  }
+ ],
+ "head_shape_keys": [
+  [
+   "Basis",
+   0.0
+  ],
+  [
+   "Blink_L",
+   0.0
+  ],
+  [
+   "Blink_R",
+   0.0
+  ],
+  [
+   "Smile",
+   0.0
+  ],
+  [
+   "Frown",
+   0.0
+  ],
+  [
+   "Surprise",
+   0.0
+  ],
+  [
+   "Thinking",
+   0.0
+  ],
+  [
+   "Cheek_Raise",
+   0.0
+  ],
+  [
+   "Lip_Press",
+   0.0
+  ],
+  [
+   "Lid_Squint_L",
+   0.0
+  ],
+  [
+   "Lid_Squint_R",
+   0.0
+  ]
+ ],
+ "head_anim": {
+  "tracks": [
+   {
+    "track": "Expressions_Rev03",
+    "action": "Expr_Head_Rev03",
+    "frames": [
+     1.0,
+     96.0
+    ],
+    "mute": false
+   }
+  ]
+ },
+ "Terry_Lid_L_Upper": {
+  "shape_keys": [
+   [
+    "Basis",
+    0.0
+   ],
+   [
+    "Blink",
+    0.0
+   ],
+   [
+    "Squint",
+    0.0
+   ]
+  ],
+  "anim": [
+   {
+    "track": "Expressions_Rev03",
+    "action": "Expr_Terry_Lid_L_Upper_Rev03",
+    "frames": [
+     1.0,
+     96.0
+    ],
+    "mute": false
+   }
+  ]
+ },
+ "Terry_Lid_L_Lower": {
+  "shape_keys": [
+   [
+    "Basis",
+    0.0
+   ],
+   [
+    "Blink",
+    0.0
+   ],
+   [
+    "Squint",
+    0.0
+   ]
+  ],
+  "anim": [
+   {
+    "track": "Expressions_Rev03",
+    "action": "Expr_Terry_Lid_L_Lower_Rev03",
+    "frames": [
+     1.0,
+     96.0
+    ],
+    "mute": false
+   }
+  ]
+ },
+ "Terry_Brow_L_Rev": {
+  "shape_keys": [
+   [
+    "Basis",
+    0.0
+   ],
+   [
+    "Brow_Raise",
+    0.0
+   ],
+   [
+    "Brow_Knit",
+    0.0
+   ]
+  ],
+  "anim": [
+   {
+    "track": "Expressions_Rev03",
+    "action": "Expr_Terry_Brow_L_Rev_Rev03",
+    "frames": [
+     1.0,
+     96.0
+    ],
+    "mute": false
+   }
+  ]
+ },
+ "Terry_Brow_R_Rev": {
+  "shape_keys": [
+   [
+    "Basis",
+    0.0
+   ],
+   [
+    "Brow_Raise",
+    0.0
+   ],
+   [
+    "Brow_Knit",
+    0.0
+   ]
+  ],
+  "anim": [
+   {
+    "track": "Expressions_Rev03",
+    "action": "Expr_Terry_Brow_R_Rev_Rev03",
+    "frames": [
+     1.0,
+     96.0
+    ],
+    "mute": false
+   }
+  ]
+ }
+}

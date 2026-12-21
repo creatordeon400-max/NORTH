@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NORTH — Terry Rev03 Visual Refinement</title>
+<style>
+  :root{
+    --bg:#0b0b0d; --panel:#121216; --panel-2:#17171c; --line:#2a2a31;
+    --text:#eceae7; --muted:#a09ca6; --faint:#6f6c75;
+    --red:#d42a33; --red-2:#a81824; --red-glow:rgba(212,42,51,.22);
+    --good:#7fbf8a; --warn:#d9a441;
+    --radius:16px; --font:"Segoe UI", Inter, system-ui, -apple-system, Arial, sans-serif;
+    --mono:"Cascadia Code", "Consolas", "Roboto Mono", monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.5;-webkit-font-smoothing:antialiased}
+  a{color:#ff8b92}
+  .page{max-width:1440px;margin:0 auto;padding:0 28px 72px}
+  .topbar{height:8px;background:linear-gradient(90deg,var(--red) 0 18%,#2a0a0c 18% 100%)}
+  header.masthead{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:flex-end;justify-content:space-between;padding:30px 0 22px;border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:baseline;gap:12px}
+  .brand .north{font-weight:800;letter-spacing:.22em;font-size:15px;color:var(--text)}
+  .brand .north span{color:var(--red)}
+  .brand .terry{font-size:28px;font-weight:750;letter-spacing:-.01em}
+  .masthead .meta{text-align:right;color:var(--muted);font-size:13px}
+  .masthead .meta strong{color:var(--text)}
+  .status{display:inline-flex;align-items:center;gap:9px;padding:9px 13px;border:1px solid rgba(212,42,51,.55);background:rgba(212,42,51,.10);color:#ffb3b8;border-radius:999px;font-size:12px;font-weight:750;letter-spacing:.10em;text-transform:uppercase}
+  .status .dot{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px var(--red-glow)}
+  .hero{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,.75fr);gap:22px;margin:26px 0 12px}
+  .card{background:linear-gradient(180deg,var(--panel) 0%,#0f0f13 100%);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 24px 80px rgba(0,0,0,.35)}
+  .viewer-card{overflow:hidden}
+  .viewer-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.015)}
+  .viewer-head .title{font-size:14px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .btn-row{display:flex;flex-wrap:wrap;gap:8px}
+  button{font:inherit;font-size:13px;font-weight:650;color:var(--text);background:#1b1b21;border:1px solid #303038;border-radius:10px;padding:9px 12px;cursor:pointer;transition:background .15s,border-color .15s,transform .05s}
+  button:hover{background:#24242b;border-color:#41414b}
+  button:active{transform:translateY(1px)}
+  button.active{background:var(--red);border-color:var(--red);color:#fff}
+  button.ghost{background:transparent}
+  #viewer{position:relative;height:min(66vh,660px);min-height:420px;background:radial-gradient(circle at 50% 38%,#1a1b21 0%,#0b0b0d 68%)}
+  #viewer canvas{display:block;width:100%;height:100%}
+  .viewer-hint{position:absolute;left:16px;bottom:14px;color:var(--faint);font-size:12px;pointer-events:none}
+  .viewer-foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:12px 18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+  .viewer-foot .mono{font-family:var(--mono);font-size:11px;color:var(--faint)}
+  .side{padding:18px}
+  .side h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+  .side p{margin:0 0 12px;color:var(--muted);font-size:13px}
+  .side p:last-child{margin-bottom:0}
+  .kvs{display:grid;grid-template-columns:auto 1fr;gap:7px 12px;font-size:12.5px;margin:0 0 14px}
+  .kvs dt{color:var(--faint)} .kvs dd{margin:0;text-align:right;font-family:var(--mono);font-size:11.5px;color:var(--text)}
+  .scrub{display:none;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 18px;border-top:1px solid var(--line);background:rgba(212,42,51,.05)}
+  .scrub label{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  input[type=range]{flex:1 1 260px;accent-color:var(--red)}
+  .exprtimes{display:none;gap:8px;flex-wrap:wrap;padding:0 18px 14px}
+  .exprtimes button{padding:7px 10px;font-size:12px}
+  .section{margin:34px 0 10px}
+  .section-head{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end;justify-content:space-between;margin-bottom:14px}
+  .section-head h2{font-size:22px;margin:0;letter-spacing:-.01em}
+  .section-head p{margin:0;color:var(--muted);font-size:13.5px;max-width:820px}
+  .eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);font-weight:800;margin:0 0 4px}
+  .gallery{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+  .figure{grid-column:span 6;margin:0}
+  .figure.wide{grid-column:span 12}
+  .figure .img-shell{background:#08080a;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+  .figure img{display:block;width:100%;height:auto}
+  .figure figcaption{padding:12px 4px 0;color:var(--muted);font-size:13px}
+  .figure figcaption strong{color:var(--text);display:block;font-size:14px;margin-bottom:2px}
+  .figure figcaption span{font-family:var(--mono);font-size:11px;color:var(--faint)}
+  .expr-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+  .expr-grid .figure{grid-column:span 12}
+  .expr-grid .figure:nth-child(1){grid-column:span 7}
+  .expr-grid .figure:nth-child(n+2){grid-column:span 5}
+  .expr-thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+  .expr-thumbs figure{margin:0}
+  .expr-thumbs img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px}
+  .expr-thumbs figcaption{font-size:12px;color:var(--muted);padding-top:7px}
+  .videos{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .video-card{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .video-card video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#050506}
+  .video-card .vbody{padding:12px 14px 14px}
+  .video-card h3{margin:0 0 4px;font-size:15px}
+  .video-card p{margin:0;color:var(--muted);font-size:12.5px}
+  .video-card .tag{display:inline-block;font-size:10.5px;letter-spacing:.10em;text-transform:uppercase;font-weight:800;color:var(--warn);border:1px solid rgba(217,164,65,.45);background:rgba(217,164,65,.08);padding:3px 7px;border-radius:999px;margin-bottom:8px}
+  .video-card .tag.prototype{color:var(--warn);border-color:rgba(217,164,65,.45);background:rgba(217,164,65,.08)}
+  .diag{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .diag .card{padding:18px}
+  .diag h3{margin:0 0 10px;font-size:15px}
+  .diag h3 .red{color:var(--red)}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th,td{text-align:left;padding:8px 9px;border-bottom:1px solid #232329;vertical-align:top}
+  th{color:var(--muted);font-weight:700;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+  td{font-family:var(--mono);font-size:11.5px;color:#d8d5dc}
+  td:first-child,th:first-child{font-family:var(--font)}
+  tr:last-child td{border-bottom:0}
+  .ok{color:var(--good)} .warn{color:var(--warn)} .bad{color:#ff9aa0}
+  .note{font-size:12.5px;color:var(--muted);margin:10px 0 0}
+  .note strong{color:var(--text)}
+  .banner{margin:26px 0 0;padding:18px 20px;border:1px solid rgba(212,42,51,.5);border-left:5px solid var(--red);background:linear-gradient(90deg,rgba(212,42,51,.13),rgba(212,42,51,.03));border-radius:12px}
+  .banner strong{color:#ffd2d5}
+  .banner p{margin:6px 0 0;color:#e4c0c3;font-size:13.5px}
+  footer{margin-top:38px;padding-top:18px;border-top:1px solid var(--line);color:var(--faint);font-size:12px;display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+  @media (max-width:1000px){
+    .hero{grid-template-columns:1fr}
+    .figure,.figure.wide,.expr-grid .figure,.expr-grid .figure:nth-child(1){grid-column:span 12}
+    .videos,.diag{grid-template-columns:1fr}
+    .expr-thumbs{grid-template-columns:repeat(2,1fr)}
+    .page{padding:0 18px 54px}
+  }
+  @media (max-width:620px){
+    .expr-thumbs{grid-template-columns:1fr}
+    .masthead .meta{text-align:left}
+  }
+</style>
+</head>
+<body>
+<div class="topbar"></div>
+<div class="page">
+  <header class="masthead">
+    <div class="brand">
+      <div class="north">NORTH <span>—</span> TERRY</div>
+      <div class="terry">Rev03 visual refinement</div>
+    </div>
+    <div class="meta">
+      <span class="status"><span class="dot"></span> Founder review required · Not approved</span><br>
+      <strong>19 December 2026</strong> · Rev02 checkpoint preserved · Original checkpoints untouched
+    </div>
+  </header>
+
+  <div class="hero">
+    <section class="card viewer-card">
+      <div class="viewer-head">
+        <div class="title">Live GLB viewer — actual exported Terry_Rev03.glb</div>
+        <div class="btn-row" id="anim-buttons">
+          <button data-clip="Idle">Idle</button>
+          <button data-clip="Wave_Rev">Wave</button>
+          <button data-clip="Eye_Move">Eye move</button>
+          <button data-clip="Talk_Prototype">Talk prototype</button>
+          <button data-clip="Expressions_Rev03">Expressions</button>
+          <button id="auto-rotate" class="ghost">Auto-rotate</button>
+          <button id="reset-view" class="ghost">Reset view</button>
+        </div>
+      </div>
+      <div id="viewer">
+        <div class="viewer-hint">Drag to orbit · scroll to zoom · the viewer loads the embedded GLB bytes</div>
+      </div>
+      <div class="scrub" id="scrub">
+        <label for="expr-slider">Expression timeline</label>
+        <input id="expr-slider" type="range" min="0" max="1" step="0.001" value="0">
+        <span id="expr-frame" class="mono" style="font-size:12px;color:var(--muted)">frame 1 / 96</span>
+      </div>
+      <div class="exprtimes" id="expr-times">
+        <button data-expr="neutral">Neutral</button>
+        <button data-expr="blink">Blink</button>
+        <button data-expr="smile">Smile</button>
+        <button data-expr="frown">Frown</button>
+        <button data-expr="surprise">Surprise</button>
+        <button data-expr="thinking">Thinking</button>
+        <button id="expr-play" class="ghost">Play expression</button>
+      </div>
+      <div class="viewer-foot">
+        <span id="viewer-status">Loading embedded GLB…</span>
+        <span class="mono">Terry_Rev03.glb · __GLB_SIZE__ bytes · SHA-256 __GLB_HASH__</span>
+      </div>
+    </section>
+
+    <aside class="card side">
+      <h2>Review status</h2>
+      <p>Rev02 is preserved as the current development checkpoint. Rev03 is a visual-refinement review candidate, not an approved deliverable.</p>
+      <dl class="kvs">
+        <dt>Status</dt><dd>Not approved</dd>
+        <dt>Founder sign-off</dt><dd>Required</dd>
+        <dt>Speaking animation</dt><dd>Prototype only — not final lip-sync</dd>
+        <dt>Integration / commits</dt><dd>None</dd>
+        <dt>Paid tools / services</dt><dd>None</dd>
+      </dl>
+      <h2>What this page proves</h2>
+      <p>The viewer uses the actual exported GLB. The stills and MP4s were rendered from the Rev03 blend after the same geometry, weights, materials and animation data were validated. Rev02 is untouched.</p>
+      <p class="note"><strong>Boundary:</strong> Terry is not declared complete. Founder approval is required before any completion claim.</p>
+    </aside>
+  </div>
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Actual GLB · rendered views</p>
+        <h2>Review gallery</h2>
+      </div>
+      <p>Large front portrait, three-quarter, side profile, full-body front/rear and face close-up. The images are renders from the Rev03 blend; the viewer above uses the exported GLB.</p>
+    </div>
+    <div class="gallery">
+      <figure class="figure"><div class="img-shell"><img src="rev03_front.png" alt="Terry Rev03 large front portrait"></div><figcaption><strong>Large front portrait</strong><span>1200 × 1500 · neutral · Cycles</span></figcaption></figure>
+      <figure class="figure"><div class="img-shell"><img src="rev03_three_quarter.png" alt="Terry Rev03 three-quarter portrait"></div><figcaption><strong>Three-quarter portrait</strong><span>1200 × 1500 · neutral · Cycles</span></figcaption></figure>
+      <figure class="figure"><div class="img-shell"><img src="rev03_side.png" alt="Terry Rev03 side profile"></div><figcaption><strong>Side profile</strong><span>1200 × 1500 · neutral · Cycles</span></figcaption></figure>
+      <figure class="figure"><div class="img-shell"><img src="rev03_face_closeup.png" alt="Terry Rev03 face close-up"></div><figcaption><strong>Face close-up</strong><span>900 × 900 · neutral · Cycles</span></figcaption></figure>
+      <figure class="figure"><div class="img-shell"><img src="rev03_full_front.png" alt="Terry Rev03 full-body front"></div><figcaption><strong>Full body — front</strong><span>900 × 1100 · neutral · Cycles</span></figcaption></figure>
+      <figure class="figure"><div class="img-shell"><img src="rev03_full_rear.png" alt="Terry Rev03 full-body rear"></div><figcaption><strong>Full body — rear</strong><span>900 × 1100 · neutral · Cycles</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Expression shape keys · actual transitions</p>
+        <h2>Expression comparison</h2>
+      </div>
+      <p>Neutral, blink, smile, frown, surprise and thinking. The head retains Blink_L/R, Smile, Frown, Surprise, Thinking, Cheek_Raise, Lip_Press and Lid_Squint_L/R. The lids retain Blink/Squint and the brows Brow_Raise/Brow_Knit. The GLB animation <em>Expressions_Rev03</em> is 96 frames with head, lid and brow weight channels.</p>
+    </div>
+    <div class="expr-grid">
+      <figure class="figure"><div class="img-shell"><img src="rev03_expression_grid.png" alt="Rev03 expression comparison grid"></div><figcaption><strong>Six-expression grid</strong><span>3 × 2 · neutral, blink, smile, frown, surprise, thinking</span></figcaption></figure>
+      <figure class="figure"><div class="img-shell"><img src="rev03_face_closeup.png" alt="Terry Rev03 face close-up"></div><figcaption><strong>Face reference</strong><span>900 × 900 · neutral · same face as the grid</span></figcaption></figure>
+    </div>
+    <div class="expr-thumbs">
+      <figure><img src="rev03_expr_neutral.png" alt="Neutral expression"><figcaption>Neutral · frame 1</figcaption></figure>
+      <figure><img src="rev03_expr_blink.png" alt="Blink expression"><figcaption>Blink · frame 14</figcaption></figure>
+      <figure><img src="rev03_expr_smile.png" alt="Smile expression"><figcaption>Smile · frame 26</figcaption></figure>
+      <figure><img src="rev03_expr_frown.png" alt="Frown expression"><figcaption>Frown · frame 42</figcaption></figure>
+      <figure><img src="rev03_expr_surprise.png" alt="Surprise expression"><figcaption>Surprise · frame 58</figcaption></figure>
+      <figure><img src="rev03_expr_thinking.png" alt="Thinking expression"><figcaption>Thinking · frame 74</figcaption></figure>
+    </div>
+    <p class="note">The renders are taken from the evaluated expression tracks. The GLB fcurve check reads <strong>Blink_L/R 0.5 at frame 15</strong>, <strong>Smile 1.0 + Cheek_Raise 0.6 + Lid_Squint 0.25 at frame 26</strong>, <strong>Frown 1.0 + Lip_Press 0.4 + Squint 0.3 at frame 42</strong>, <strong>Surprise 1.0 at frame 58</strong>, and <strong>Thinking 1.0 with asymmetric brow 0.55/0.15 and knit 0.20/0.65 at frame 74</strong>; all return to neutral by frame 90. The brows are included through frame 96.</p>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Animation previews · GLB clips</p>
+        <h2>Animation previews</h2>
+      </div>
+      <p>Short rendered previews of the delivered clips. The viewer plays the full GLB clips: Expressions_Rev03 (96 f), Idle (40 f), Wave_Rev (48 f), Eye_Move (48 f) and Talk_Prototype (48 f).</p>
+    </div>
+    <div class="videos">
+      <figure class="video-card"><video controls muted loop playsinline preload="metadata"><source src="rev03_expressions.mp4" type="video/mp4"></video><figcaption class="vbody"><span class="tag">Tested</span><h3>Expression transitions</h3><p>Neutral → blink → smile → frown → surprise → thinking → blink → neutral. 48 preview frames, 12 fps.</p></figcaption></figure>
+      <figure class="video-card"><video controls muted loop playsinline preload="metadata"><source src="rev03_idle.mp4" type="video/mp4"></video><figcaption class="vbody"><h3>Idle</h3><p>Preserved idle motion. 20 preview frames, 12 fps.</p></figcaption></figure>
+      <figure class="video-card"><video controls muted loop playsinline preload="metadata"><source src="rev03_wave.mp4" type="video/mp4"></video><figcaption class="vbody"><h3>Wave</h3><p>Preserved wave motion. 24 preview frames, 12 fps.</p></figcaption></figure>
+      <figure class="video-card"><video controls muted loop playsinline preload="metadata"><source src="rev03_eye_move.mp4" type="video/mp4"></video><figcaption class="vbody"><h3>Eye move</h3><p>Eye-bone look left / centre / look right. 24 preview frames, 12 fps.</p></figcaption></figure>
+      <figure class="video-card" style="grid-column:1/-1"><video controls muted loop playsinline preload="metadata"><source src="rev03_talk_test.mp4" type="video/mp4"></video><figcaption class="vbody"><span class="tag prototype">Prototype — not final</span><h3>Talk prototype (jaw test)</h3><p>A jaw-rotation test only. This is not final lip-sync, visemes or a completed speaking animation. Do not treat it as finished.</p></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Diagnostics · what was measured</p>
+        <h2>Geometry, materials and validation</h2>
+      </div>
+      <p>Rev03 fixes the Rev02 skin-weight, clothing-clearance, brow/lid/eyeball placement, hair/beard topology and GLB material-export defects. The numbers below come from the Rev03 blend and an import of the exported GLB.</p>
+    </div>
+    <div class="diag">
+      <div class="card">
+        <h3>Deliverables &amp; GLB structure</h3>
+        <table>
+          <tr><th>Item</th><th>Value</th></tr>
+          <tr><td>GLB size / SHA-256</td><td>__GLB_SIZE__ B · 286BBCBD…D0A7E0FA</td></tr>
+          <tr><td>Blend size / SHA-256</td><td>4,732,864 B · B1050CA5…13F3B5</td></tr>
+          <tr><td>Mesh nodes / meshes</td><td>29 / 29, all named Terry_*_Mesh</td></tr>
+          <tr><td>Skins / joints</td><td>1 skin / 38 joints</td></tr>
+          <tr><td>Animations</td><td>5: Expressions_Rev03 (96), Idle (40), Wave_Rev (48), Eye_Move (48), Talk_Prototype (48)</td></tr>
+          <tr><td>Materials</td><td>13, all with base-color factors (catchlight white)</td></tr>
+          <tr><td>Images / textures</td><td>0 / 0 (no image textures; geometry and PBR values carry the look)</td></tr>
+          <tr><td>Morph targets</td><td>Head 10, each lid 2, each brow 2</td></tr>
+        </table>
+        <p class="note">The GLB contains 29 Terry mesh nodes, one skin, 68 nodes total, and no non-Terry mesh nodes. The importer recreates 30 mesh objects and 13 materials; the extra names are importer data-name artifacts, not extra GLB nodes.</p>
+      </div>
+      <div class="card">
+        <h3>Topology, weights &amp; clearance</h3>
+        <table>
+          <tr><th>Check</th><th>Result</th></tr>
+          <tr><td>Terry mesh islands / nonmanifold / boundary / loose</td><td>1 island each; 0 nonmanifold; body boundary closed; 0 loose edges</td></tr>
+          <tr><td>Hair</td><td>18,562 verts, 1 component, 0 nonmanifold, 0 inside head; top 1.7013, nape 1.5187</td></tr>
+          <tr><td>Beard</td><td>2,194 verts, 1 component, 0 nonmanifold; z 1.4376–1.4992; no nose/mouth coverage</td></tr>
+          <tr><td>Brows / lids</td><td>Brows 1,506 verts each, 0 nonmanifold; lids 1,290 verts each, 0 nonmanifold; lids in front of sclera (all vertices y &lt; −0.1165)</td></tr>
+          <tr><td>Eyeballs</td><td>Sclera front −0.1162 vs socket −0.1122 (≈4 mm proud); eye bones and eyeballs weighted to mixamorig{Left,Right}Eye</td></tr>
+          <tr><td>Clothing clearance</td><td>0 vertices behind body; 0 within 4 mm; bbox x ±0.3818, y −0.1564…0.1230</td></tr>
+          <tr><td>Clothing weights</td><td>Top-4 copied from body; regional (spine/arms/legs); no eye/brow influences; sums = 1</td></tr>
+          <tr><td>Body/head weights</td><td>Automatic regional weights; face eyes/brows, neck head/neck, chin jaw/head/neck; 0 zero-weight verts</td></tr>
+          <tr><td>Pin / placket / buttons</td><td>Rebuilt pin/back on the shirt; placket/buttons conformed; red NORTH pin preserved</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <h3>Materials</h3>
+        <table>
+          <tr><th>Material</th><th>Base color (linear)</th><th>Roughness</th></tr>
+          <tr><td>Terry_Skin</td><td>0.241, 0.114, 0.060</td><td>0.52 (SSS 0.12)</td></tr>
+          <tr><td>Terry_Hair_Mat</td><td>0.020, 0.010, 0.0055</td><td>0.34</td></tr>
+          <tr><td>Terry_Beard_Mat</td><td>0.024, 0.012, 0.0065</td><td>0.72</td></tr>
+          <tr><td>Terry_Navy / Placket</td><td>0.010, 0.030, 0.085 / 0.014, 0.040, 0.100</td><td>0.78 / 0.72 (sheen)</td></tr>
+          <tr><td>Terry_RED (pin)</td><td>0.350, 0.005, 0.012</td><td>0.45</td></tr>
+          <tr><td>Eye white / iris / pupil / catchlight</td><td>0.650, 0.580, 0.520 / 0.100, 0.045, 0.018 / 0.001 / white</td><td>0.25 / 0.22 / 0.15 / 0.10</td></tr>
+        </table>
+        <p class="note">Skin, hair, beard and fabric are distinct in value, hue and roughness. The skin uses SSS and a fine bump in the blend; the GLB exports the explicit base color/roughness so viewers do not fall back to white. The small red NORTH pin is preserved.</p>
+      </div>
+      <div class="card">
+        <h3>Animation test results</h3>
+        <table>
+          <tr><th>Clip</th><th>Frames</th><th>Test</th></tr>
+          <tr><td>Expressions_Rev03</td><td>96</td><td>Blink_L/R 0.5 @15; Smile 1.0 @26; Frown 1.0 @42; Surprise 1.0 @58; Thinking 1.0 @74; neutral @90; brows through @96</td></tr>
+          <tr><td>Eye_Move</td><td>48</td><td>Eye-bone quaternions change; left/right sclera/iris/pupil centroids shift in X; left/right eye bones weighted correctly</td></tr>
+          <tr><td>Talk_Prototype</td><td>48</td><td>Jaw quaternion changes; jaw-weighted head vertices move; jaw-only test, not lip-sync</td></tr>
+          <tr><td>Idle / Wave_Rev</td><td>40 / 48</td><td>Preserved rig tracks exported and importable</td></tr>
+        </table>
+        <p class="note">The expression animation has 7 node weight channels (head, four lids, two brows) at 96 frames. Eye and jaw deformation were tested by evaluating the posed meshes, not just the transform.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Honest status &amp; boundaries</p>
+        <h2>What is not finished</h2>
+      </div>
+      <p>Rev03 is a substantial visual refinement, but it is not founder-approved and must not be presented as complete.</p>
+    </div>
+    <div class="banner">
+      <strong>Terry is not declared complete.</strong>
+      <p>Founder approval is required. Speaking animation is a jaw-only prototype, not final lip-sync or visemes. The outfit is a navy short-sleeve shirt and navy trousers; forearms and hands remain bare by design. No final texturing/UV image set, no paid tools or services, no NORTH integration, no commits or pushes. Rev02 and the original checkpoints are preserved.</p>
+    </div>
+    <div class="diag" style="margin-top:16px">
+      <div class="card">
+        <h3>Rev02 preservation</h3>
+        <table>
+          <tr><th>Item</th><th>State</th></tr>
+          <tr><td>Terry_Rev02.blend / .glb</td><td>Untouched; retained in revision/</td></tr>
+          <tr><td>Original checkpoints</td><td>Untouched</td></tr>
+          <tr><td>NORTH application</td><td>Not modified; work is independent</td></tr>
+          <tr><td>Version control</td><td>No commits or pushes</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <h3>Known limitations</h3>
+        <ul>
+          <li>Talk_Prototype is a jaw test, not a finished speaking animation; no visemes or lip-sync.</li>
+          <li>The head mesh base is retained from Rev02; Rev03 corrects eye/brow/lid seating, skin weights and expression anatomy. Further skull/cheek/jaw/chin/nose/lip sculpt is a separate founder-review iteration.</li>
+          <li>The navy outfit has short sleeves; forearms/hands are bare.</li>
+          <li>The beard is a short jaw/sideburn beard; no full moustache or separate hair cards.</li>
+          <li>No final UV/image textures; the GLB uses PBR materials and morph targets.</li>
+          <li>The Khronos formal glTF validator was not run in this environment; validation is structural (GLB JSON parse, Blender import, weight/morph/action checks, deformation tests).</li>
+          <li>Founder visual approval and any final polish are still required.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>NORTH — Terry Rev03 visual refinement review</span>
+    <span>Rev02 preserved · no paid tools · no integration · no commits/pushes · not approved</span>
+  </footer>
+</div>
+
+<script src="vendor/three.min.js"></script>
+<script src="vendor/GLTFLoader.js"></script>
+<script src="vendor/OrbitControls.js"></script>
+<script>
+(function () {
+  "use strict";
+  var GLB_B64 = "__GLB_BASE64__";
+  var statusEl = document.getElementById("viewer-status");
+  var viewer = document.getElementById("viewer");
+  var scrub = document.getElementById("scrub");
+  var slider = document.getElementById("expr-slider");
+  var frameLabel = document.getElementById("expr-frame");
+  var exprTimes = document.getElementById("expr-times");
+  var buttons = Array.prototype.slice.call(document.getElementById("anim-buttons").querySelectorAll("button[data-clip]"));
+  var exprButtons = Array.prototype.slice.call(exprTimes.querySelectorAll("button[data-expr]"));
+  var exprPlay = document.getElementById("expr-play");
+  var autoBtn = document.getElementById("auto-rotate");
+  var resetBtn = document.getElementById("reset-view");
+
+  var renderer, scene, camera, controls, mixer, actions = {}, currentClip = null, exprAction = null, exprClip = null, ready = false, initial = null, autoRotate = false, initialized = false;
+  var clock = new THREE.Clock();
+  var EXPR_FRAMES = 96;
+  var EXPR_TIMES = { neutral: 0, blink: 13 / 95, smile: 25 / 95, frown: 41 / 95, surprise: 57 / 95, thinking: 73 / 95 };
+
+  function setStatus(text) { if (statusEl) statusEl.textContent = text; }
+
+  function findClip(names, exact, includes) {
+    for (var i = 0; i < names.length; i++) if (names[i] === exact) return names[i];
+    if (includes) for (var j = 0; j < names.length; j++) if (names[j].toLowerCase().indexOf(includes.toLowerCase()) !== -1) return names[j];
+    return null;
+  }
+
+  function stopAll() {
+    for (var k in actions) {
+      if (actions.hasOwnProperty(k) && actions[k]) {
+        actions[k].stop();
+        actions[k].paused = false;
+      }
+    }
+    currentClip = null;
+    exprAction = null;
+  }
+
+  function playClip(name) {
+    if (!mixer) return;
+    stopAll();
+    var action = actions[name];
+    if (!action) { setStatus("Clip not found: " + name); return; }
+    currentClip = name;
+    action.play();
+    action.setLoop(THREE.LoopRepeat, Infinity);
+    action.clampWhenFinished = false;
+    if (name === "Expressions_Rev03") {
+      exprAction = action;
+      exprClip = action.getClip();
+      exprAction.paused = false;
+      scrub.style.display = "flex";
+      exprTimes.style.display = "flex";
+      slider.max = exprClip.duration || 1;
+      slider.value = 0;
+      setExprLabel(0);
+      setStatus("Expressions_Rev03 · 96 frames · drag the timeline or jump to an expression");
+    } else {
+      scrub.style.display = "none";
+      exprTimes.style.display = "none";
+      setStatus("Playing " + name);
+    }
+  }
+
+  function setExprLabel(t) {
+    var f = Math.max(1, Math.min(EXPR_FRAMES, Math.round((t / ((exprClip && exprClip.duration) || 1)) * (EXPR_FRAMES - 1)) + 1));
+    if (frameLabel) frameLabel.textContent = "frame " + f + " / " + EXPR_FRAMES;
+  }
+
+  function applyExprTime(t) {
+    if (!exprAction) return;
+    exprAction.paused = true;
+    exprAction.time = t;
+    if (mixer) { mixer.setDelta(0); mixer.update(0); }
+    slider.value = t;
+    setExprLabel(t);
+  }
+
+  function jumpExpr(key) {
+    if (!exprAction) return;
+    var t = EXPR_TIMES[key];
+    if (exprClip && exprClip.duration) t = t * exprClip.duration;
+    applyExprTime(t);
+    setStatus("Expression: " + key + " · frame " + Math.max(1, Math.min(EXPR_FRAMES, Math.round((t / ((exprClip && exprClip.duration) || 1)) * (EXPR_FRAMES - 1)) + 1)) + " / " + EXPR_FRAMES);
+  }
+
+  function resize() {
+    if (!renderer || !viewer) return;
+    var w = viewer.clientWidth || 800;
+    var h = viewer.clientHeight || 520;
+    renderer.setSize(w, h, false);
+    if (camera) { camera.aspect = w / h; camera.updateProjectionMatrix(); }
+  }
+
+  function initViewer() {
+    if (initialized) return;
+    initialized = true;
+    if (!window.THREE || !window.THREE.GLTFLoader) {
+      setStatus("Viewer libraries failed to load. Serve the folder over HTTP or check vendor/.");
+      return;
+    }
+    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.outputEncoding = THREE.sRGBEncoding;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    viewer.appendChild(renderer.domElement);
+
+    scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0b0b0d);
+    camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+    controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.target.set(0, 1, 1);
+
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x1b1b21, 1.15));
+    var key = new THREE.DirectionalLight(0xffffff, 2.1); key.position.set(4, 6, 5); scene.add(key);
+    var rim = new THREE.DirectionalLight(0xffffff, 1.25); rim.position.set(-4, 3, -4); scene.add(rim);
+    var fill = new THREE.DirectionalLight(0xffffff, 0.55); fill.position.set(3, 1, -3); scene.add(fill);
+
+    var loader = new THREE.GLTFLoader();
+    setStatus("Loading embedded GLB…");
+    loader.load("data:model/gltf-binary;base64," + GLB_B64, function (gltf) {
+      scene.add(gltf.scene);
+      var box = new THREE.Box3().setFromObject(gltf.scene);
+      var size = box.getSize(new THREE.Vector3());
+      var center = box.getCenter(new THREE.Vector3());
+      var platformY = box.min.y - 0.002;
+      var r = Math.max(size.y * 0.55, 0.75);
+      var platform = new THREE.Mesh(
+        new THREE.CircleGeometry(r, 64),
+        new THREE.MeshStandardMaterial({ color: 0x0b0b0e, roughness: 0.9, metalness: 0.0 })
+      );
+      platform.rotation.x = -Math.PI / 2;
+      platform.position.y = platformY;
+      scene.add(platform);
+      var ring = new THREE.Mesh(
+        new THREE.RingGeometry(r * 1.02, r * 1.06, 64),
+        new THREE.MeshBasicMaterial({ color: 0xc8102e, side: THREE.DoubleSide })
+      );
+      ring.rotation.x = -Math.PI / 2;
+      ring.position.y = platformY + 0.001;
+      scene.add(ring);
+
+      var target = new THREE.Vector3(center.x, box.min.y + size.y * 0.47, center.z);
+      controls.target.copy(target);
+      var radius = size.y * 2.05;
+      var phi = 1.12, theta = 0.62;
+      camera.position.set(
+        target.x + radius * Math.sin(phi) * Math.sin(theta),
+        target.y + radius * Math.cos(phi),
+        target.z + radius * Math.sin(phi) * Math.cos(theta)
+      );
+      camera.near = 0.05; camera.far = 100;
+      camera.aspect = (viewer.clientWidth || 800) / (viewer.clientHeight || 520);
+      camera.updateProjectionMatrix();
+      controls.update();
+      initial = {
+        pos: camera.position.clone(),
+        target: controls.target.clone()
+      };
+
+      mixer = new THREE.AnimationMixer(gltf.scene);
+      gltf.animations.forEach(function (clip) { actions[clip.name] = mixer.clipAction(clip); });
+      var names = gltf.animations.map(function (a) { return a.name; });
+      var idle = findClip(names, "Idle", "idle");
+      var wave = findClip(names, "Wave_Rev", "wave");
+      var eye = findClip(names, "Eye_Move", "eye_move");
+      var talk = findClip(names, "Talk_Prototype", "talk");
+      var expr = findClip(names, "Expressions_Rev03", "expression");
+      // expose the actual names for the buttons if they differ
+      if (idle) actions[idle].play(); else if (wave) actions[wave].play();
+      if (expr) { /* left for user selection */ }
+      ready = true;
+      setStatus("Viewer ready · " + names.length + " animations: " + names.join(" · "));
+      resize();
+      requestAnimationFrame(animate);
+    }, undefined, function (err) {
+      console.error(err);
+      setStatus("GLB load failed. Check the embedded base64 and console.");
+    });
+  }
+
+  function animate() {
+    requestAnimationFrame(animate);
+    var dt = Math.min(0.05, clock.getDelta());
+    if (mixer) mixer.update(dt);
+    if (controls) controls.update();
+    if (renderer && scene && camera) renderer.render(scene, camera);
+  }
+
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      buttons.forEach(function (x) { x.classList.remove("active"); });
+      b.classList.add("active");
+      playClip(b.getAttribute("data-clip"));
+    });
+  });
+  exprButtons.forEach(function (b) {
+    b.addEventListener("click", function () { jumpExpr(b.getAttribute("data-expr")); });
+  });
+  exprPlay.addEventListener("click", function () {
+    if (exprAction) { exprAction.paused = false; setStatus("Playing expression timeline"); }
+  });
+  slider.addEventListener("input", function () {
+    if (!exprAction) return;
+    applyExprTime(parseFloat(slider.value));
+  });
+  autoBtn.addEventListener("click", function () {
+    autoRotate = !autoRotate;
+    controls.autoRotate = autoRotate;
+    controls.autoRotateSpeed = 0.8;
+    autoBtn.classList.toggle("active", autoRotate);
+    setStatus(autoRotate ? "Auto-rotate on" : "Auto-rotate off");
+  });
+  resetBtn.addEventListener("click", function () {
+    if (!initial) return;
+    camera.position.copy(initial.pos);
+    controls.target.copy(initial.target);
+    controls.update();
+    setStatus("View reset");
+  });
+  window.addEventListener("resize", resize);
+  document.addEventListener("DOMContentLoaded", initViewer);
+  if (document.readyState !== "loading") initViewer();
+})();
+</script>
+</body>
+</html>
