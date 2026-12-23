@@ -65,9 +65,12 @@ Initial examination focus: JAMB, WAEC and NECO.
 - If generated/tooling instructions conflict with this file, follow this file and report the conflict.
 
 ## Current Project Status
-Stage 0A foundation has been explicitly approved by the founder and implemented (foundation only).
-- Approved stack (Stage 0A): Next.js App Router, React, TypeScript, Tailwind CSS, npm.
-- Current state: minimal application shell/foundation exists; no product features are implemented.
-- Database direction: PostgreSQL with Drizzle ORM. PostgreSQL and the local `north_dev` database with `north_app` and `north_migrate` roles were established and their logins tested. Drizzle infrastructure files and configuration exist in `src/infrastructure/database/` and `drizzle.config.ts`. No product-domain database schemas or tables have been implemented. No product-domain migration files have been generated or applied. No database connection was initiated during Stage 0B.6 verification. Do not infer current connection activity from historical login tests.
-- Not yet implemented: product-domain database schemas and tables, authentication, AI provider integrations, Terry 3D integration, Study Studio, Exam Centre, Learning Paths, Academic Intelligence, Student Profiles, or Community/messaging features.
-- Do not assume product-domain database tables, applied migrations, or running database connections exist merely because Drizzle infrastructure tooling is present.
+- Phase 1 implementation is committed at `d6a5174` (foundation baseline plus Phase 1 module schemas, initial migration, seed/runbook, and test infrastructure), on `main`.
+- Approved stack: Next.js App Router, React, TypeScript, Tailwind CSS, npm; PostgreSQL 18 + Drizzle ORM.
+- Database: local PostgreSQL `north_dev` with `north_app` and `north_migrate` roles exists. Drizzle infrastructure files and configuration exist in `src/infrastructure/database/` and `drizzle.config.ts`.
+- Schema/migration (founder-verified): 54 product-domain tables are defined in module schemas and composed via the central schema registry; the initial migration (`0000_init_platform.sql`) has been successfully applied to the local `north_dev` database, as verified during Phase 1.
+- Seed (founder-verified): initial seed has successfully populated 112 records across 12 tables. Four legal document versions remain drafts. No default users or credentials exist.                .
+- Application state: demo learning UI still uses hardcoded content. Authentication and real module integrations are not yet implemented.
+- Terry: a seeded profile/metadata record exists only; it does not mean operational AI or 3D functionality exists.
+- Not yet implemented/operational: authentication, real module-to-database integrations, AI provider integrations, Terry 3D/runtime integration, and production Study Studio, Exam Centre, Learning Paths, Academic Intelligence, Student Profiles, or Community/messaging features.
+- Guardrail: do not assume runtime database state beyond the founder-verified facts recorded here; do not infer secrets, live connections, or unpublished legal approvals.
