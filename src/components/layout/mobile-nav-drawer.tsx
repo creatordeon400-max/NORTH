@@ -3,7 +3,8 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { NorthMark } from "@/components/ui/north-mark";
+import { ArrowRight, ChevronRight, X } from "lucide-react";
+import { NovaMark } from "@/components/layout/logo";
 import { siteConfig } from "@/config/site";
 
 type MobileNavDrawerProps = {
@@ -12,9 +13,12 @@ type MobileNavDrawerProps = {
 };
 
 const NAV_ITEMS: { href: string; label: string; note: string }[] = [
+  { href: "/dashboard", label: "Dashboard", note: "Your learning space" },
   { href: "/learn", label: "Learn", note: "Subjects and lessons" },
-  { href: "/dashboard", label: "Dashboard", note: "Your next step" },
-  { href: "/#how-it-works", label: "How it works", note: "The NORTH method" },
+  { href: "/practice", label: "Practice", note: "Server-graded checks" },
+  { href: "/preview", label: "JAMB Preview", note: "Guided preview journey" },
+  { href: "/profile", label: "Profile", note: "Your study setup" },
+  { href: "/download", label: "Download NORTH", note: "Install the app" },
 ];
 
 export function MobileNavDrawer({ isOpen, onClose }: MobileNavDrawerProps) {
@@ -49,10 +53,10 @@ export function MobileNavDrawer({ isOpen, onClose }: MobileNavDrawerProps) {
         onClick={onClose}
         tabIndex={-1}
       />
-      <div className="absolute inset-y-0 right-0 flex w-full max-w-[22rem] flex-col border-l border-border bg-background shadow-[var(--shadow-float)]">
+      <div className="absolute inset-y-0 right-0 flex w-full max-w-[22rem] flex-col border-l border-[#d6d6d6] bg-white">
         <div className="flex items-center justify-between border-b border-border px-5 py-4">
           <div className="flex items-center gap-3">
-            <NorthMark className="h-9 w-9 shrink-0" />
+            <NovaMark size={36} alt="" className="h-9 w-9 shrink-0 rounded-[10px]" />
             <span className="flex flex-col leading-none">
               <span className="font-serif text-lg font-bold tracking-[-0.02em] text-foreground">{siteConfig.name}</span>
               <span className="mt-1 text-[0.58rem] font-semibold tracking-[0.18em] text-foreground-subtle uppercase">Beyond Learning</span>
@@ -63,9 +67,7 @@ export function MobileNavDrawer({ isOpen, onClose }: MobileNavDrawerProps) {
             aria-label="Close navigation menu"
             onClick={onClose}
           >
-            <svg className="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M6 18L18 6M6 6l12 12" />
-            </svg>
+            <X className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
 
@@ -85,13 +87,11 @@ export function MobileNavDrawer({ isOpen, onClose }: MobileNavDrawerProps) {
                     ].join(" ")}
                     aria-current={active && !item.href.startsWith("/#") ? "page" : undefined}
                   >
-                    <span>
+                    <span className="min-w-0">
                       <span className="block text-sm font-semibold">{item.label}</span>
                       <span className={`mt-0.5 block text-[11px] ${active ? "text-north-red/70" : "text-foreground-muted"}`}>{item.note}</span>
                     </span>
-                    <svg className="h-4 w-4 shrink-0 opacity-50" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M9 6l6 6-6 6" />
-                    </svg>
+                    <ChevronRight className="h-4 w-4 shrink-0 opacity-50" aria-hidden="true" />
                   </Link>
                 </li>
               );
@@ -101,14 +101,12 @@ export function MobileNavDrawer({ isOpen, onClose }: MobileNavDrawerProps) {
 
         <div className="border-t border-border px-5 py-5">
           <Link
-            href="/dashboard"
+            href="/download"
             onClick={onClose}
             className="flex w-full items-center justify-center gap-2 rounded-full bg-[var(--gradient-red)] px-5 py-3.5 text-sm font-semibold text-white shadow-[var(--shadow-glow)]"
           >
-            Start learning
-            <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14M13 6l6 6-6 6" />
-            </svg>
+            Download NORTH
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
           <p className="mt-4 text-center text-[11px] leading-5 text-foreground-subtle">
             A calm, focused space for JAMB, WAEC &amp; NECO.

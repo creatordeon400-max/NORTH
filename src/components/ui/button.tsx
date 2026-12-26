@@ -14,7 +14,7 @@ type ButtonProps = {
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary:
-    "bg-[var(--gradient-red)] text-white hover:brightness-[1.06] focus:ring-2 focus:ring-north-red focus:ring-offset-2 focus:ring-offset-background shadow-[var(--shadow-glow)] hover:shadow-[0_0_0_1px_rgba(185,28,28,0.14),0_18px_40px_rgba(185,28,28,0.18)]",
+    "bg-north-red text-white hover:bg-north-red-deep focus:ring-2 focus:ring-north-red focus:ring-offset-2 focus:ring-offset-background",
   secondary:
     "bg-surface border border-border-strong text-foreground hover:bg-paper hover:border-north-red/40 focus:ring-2 focus:ring-north-red focus:ring-offset-2 focus:ring-offset-surface",
   ghost:

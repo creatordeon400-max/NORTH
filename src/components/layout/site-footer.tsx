@@ -1,16 +1,16 @@
 ﻿import Link from "next/link";
-import { NorthMark } from "@/components/ui/north-mark";
+import { NovaMark } from "@/components/layout/logo";
 import { siteConfig } from "@/config/site";
 
 export function SiteFooter() {
   return (
     <footer className="relative overflow-hidden bg-ink text-paper">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,#e35b66_30%,#e35b66_70%,transparent)]" aria-hidden="true" />
+      <div className="h-px w-full bg-[#2c2c30]" aria-hidden="true" />
       <div className="container-shell py-14 sm:py-16">
         <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr_0.8fr_0.8fr]">
           <div>
             <Link href="/" className="inline-flex items-center gap-3" aria-label="NORTH home">
-              <NorthMark className="h-10 w-10 shrink-0" />
+              <NovaMark size={40} alt="" className="h-10 w-10 shrink-0 rounded-[11px]" />
               <span className="flex flex-col leading-none">
                 <span className="font-serif text-2xl font-bold tracking-[-0.02em] text-white">{siteConfig.name}</span>
                 <span className="mt-1 text-[0.62rem] font-semibold tracking-[0.2em] text-paper/45 uppercase">Beyond Learning</span>
@@ -29,10 +29,10 @@ export function SiteFooter() {
           <div>
             <p className="text-[0.68rem] font-semibold tracking-[0.18em] text-paper/40 uppercase">Platform</p>
             <ul className="mt-4 space-y-3 text-sm">
+              <li><Link href="/preview" className="text-paper/65 transition-colors hover:text-white">JAMB Preview</Link></li>
               <li><Link href="/learn" className="text-paper/65 transition-colors hover:text-white">Learn</Link></li>
-              <li><Link href="/dashboard" className="text-paper/65 transition-colors hover:text-white">Dashboard</Link></li>
-              <li><Link href="/#how-it-works" className="text-paper/65 transition-colors hover:text-white">How it works</Link></li>
-              <li><Link href="/#experience" className="text-paper/65 transition-colors hover:text-white">The experience</Link></li>
+              <li><Link href="/download" className="text-paper/65 transition-colors hover:text-white">Download NORTH</Link></li>
+              <li><Link href="/brand" className="text-paper/65 transition-colors hover:text-white">Nova &amp; Brand</Link></li>
             </ul>
           </div>
 

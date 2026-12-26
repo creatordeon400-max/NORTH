@@ -1,65 +1,14 @@
 ﻿import Link from "next/link";
 import { SiteFooter } from "@/components/layout/site-footer";
+import { listSubjectSummaries } from "@/modules/learning";
+
+export const dynamic = "force-dynamic";
 
 const EXAM_FOCUS = ["JAMB", "WAEC", "NECO"] as const;
 
-const SUBJECTS = [
-  {
-    id: "english",
-    name: "English",
-    icon: "E",
-    description: "Reading, writing, grammar and comprehension.",
-    progress: 32,
-    lessonsTotal: 12,
-    lessonsComplete: 4,
-    nextLesson: "Parts of Speech: Nouns and Verbs",
-    topics: ["Grammar", "Comprehension", "Composition", "Literature"],
-    tone: "bg-north-red-soft text-north-red",
-    bar: "bg-north-red",
-  },
-  {
-    id: "mathematics",
-    name: "Mathematics",
-    icon: "M",
-    description: "Algebra, geometry, calculation and problem solving.",
-    progress: 18,
-    lessonsTotal: 12,
-    lessonsComplete: 2,
-    nextLesson: "Algebraic Expressions",
-    topics: ["Algebra", "Geometry", "Arithmetic", "Statistics"],
-    tone: "bg-subject-mathematics-soft text-subject-mathematics",
-    bar: "bg-subject-mathematics",
-  },
-  {
-    id: "biology",
-    name: "Biology",
-    icon: "B",
-    description: "Life sciences, cells and living systems.",
-    progress: 8,
-    lessonsTotal: 10,
-    lessonsComplete: 1,
-    nextLesson: "Cell Structure",
-    topics: ["Cell Biology", "Genetics", "Ecology", "Human Body"],
-    tone: "bg-subject-biology-soft text-subject-biology",
-    bar: "bg-subject-biology",
-  },
-  {
-    id: "chemistry",
-    name: "Chemistry",
-    icon: "C",
-    description: "Atoms, elements, reactions and matter.",
-    progress: 0,
-    lessonsTotal: 10,
-    lessonsComplete: 0,
-    nextLesson: "Introduction to Atoms",
-    topics: ["Atomic Structure", "Bonds", "Reactions", "Matter"],
-    tone: "bg-subject-chemistry-soft text-subject-chemistry",
-    bar: "bg-subject-chemistry",
-  },
-] as const;
-
-export default function LearnHubPage() {
-  const featured = SUBJECTS[0];
+export default async function LearnHubPage() {
+  const subjects = await listSubjectSummaries();
+  const featured = subjects.find((subject) => subject.nextLesson) ?? null;
 
   return (
     <div className="min-h-screen bg-background">
@@ -104,41 +53,20 @@ export default function LearnHubPage() {
           <div className="surface-card relative overflow-hidden p-6 sm:p-7">
             <div className="north-dots pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
             <div className="relative">
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <p className="north-micro text-foreground-subtle">Continue where you left off</p>
-                  <p className="mt-3 font-serif text-2xl font-bold leading-tight tracking-[-0.02em] text-foreground">
-                    {featured.nextLesson}
-                  </p>
-                  <p className="mt-2 text-sm text-foreground-muted">{featured.name} · About 15 minutes</p>
-                </div>
-                <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-lg font-bold ${featured.tone}`}>
-                  {featured.icon}
-                </span>
+              <div>
+                <p className="north-micro text-foreground-subtle">Continue where you left off</p>
+                <p className="mt-3 font-serif text-2xl font-bold leading-tight tracking-[-0.02em] text-foreground">
+                  {featured?.nextLesson ? featured.nextLesson.title : "Choose a subject below"}
+                </p>
+                <p className="mt-2 text-sm text-foreground-muted">
+                  {featured ? featured.name : "No subjects"}
+                </p>
               </div>
-
-              <div className="mt-6">
-                <div className="flex items-center justify-between gap-3 text-[11px] text-foreground-muted">
-                  <span>{featured.lessonsComplete} of {featured.lessonsTotal} lessons</span>
-                  <span className="font-semibold tabular-nums">{featured.progress}%</span>
-                </div>
-                <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-paper-deep">
-                  <div className="h-full rounded-full bg-[var(--gradient-red)]" style={{ width: `${featured.progress}%` }} />
-                </div>
-              </div>
-
               <div className="mt-6 rounded-2xl bg-paper px-4 py-4">
                 <p className="text-xs leading-6 text-foreground-muted">
                   <span className="font-semibold text-foreground">What you&apos;ll do:</span> learn the idea, answer a few questions, and get instant feedback.
                 </p>
               </div>
-
-              <Link href={`/learn/${featured.id}`} className="btn-primary group mt-5 w-full">
-                Continue lesson
-                <svg className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-                  <path d="M5 12h14M13 6l6 6-6 6" />
-                </svg>
-              </Link>
             </div>
           </div>
         </section>
@@ -151,56 +79,46 @@ export default function LearnHubPage() {
             </div>
           </div>
 
-          <div className="mt-6 grid gap-4 sm:grid-cols-2">
-            {SUBJECTS.map((subject) => (
-              <Link key={subject.id} href={`/learn/${subject.id}`} className="surface-card surface-card-hover group flex flex-col p-6">
-                <div className="flex items-start justify-between gap-4">
-                  <div className="flex items-start gap-4">
-                    <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-lg font-bold ${subject.tone}`}>
-                      {subject.icon}
-                    </span>
+          {subjects.length === 0 ? (
+            <div className="surface-card mt-6 p-8 text-center">
+              <p className="font-serif text-xl font-bold tracking-[-0.02em] text-foreground">
+                No subjects are available yet.
+              </p>
+              <p className="mt-2 text-sm text-foreground-muted">
+                Published subjects will appear here as the syllabus is seeded.
+              </p>
+            </div>
+          ) : (
+            <div className="mt-6 grid gap-4 sm:grid-cols-2">
+              {subjects.map((subject) => (
+                <Link key={subject.slug} href={`/learn/${subject.slug}`} className="surface-card surface-card-hover group flex flex-col p-6">
+                  <div className="flex items-start justify-between gap-4">
                     <div>
                       <h3 className="font-serif text-2xl font-bold tracking-[-0.02em] text-foreground">{subject.name}</h3>
                       <p className="mt-1 text-sm leading-6 text-foreground-muted">{subject.description}</p>
                     </div>
-                  </div>
-                  <span className="shrink-0 rounded-full bg-paper px-2.5 py-1 text-[10px] font-semibold tabular-nums text-foreground-muted">
-                    {subject.lessonsComplete}/{subject.lessonsTotal}
-                  </span>
-                </div>
-
-                <div className="mt-6">
-                  <div className="flex items-center justify-between gap-3 text-[11px] text-foreground-muted">
-                    <span>Progress</span>
-                    <span className="font-semibold tabular-nums">{subject.progress}%</span>
-                  </div>
-                  <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-paper-deep">
-                    <div className={`h-full rounded-full ${subject.bar}`} style={{ width: `${Math.max(subject.progress, 4)}%` }} />
-                  </div>
-                </div>
-
-                <div className="mt-5 rounded-2xl border border-border bg-paper/50 px-4 py-3">
-                  <p className="text-[10px] font-semibold tracking-[0.12em] text-foreground-subtle uppercase">Next lesson</p>
-                  <p className="mt-1 text-sm font-medium text-foreground">{subject.nextLesson}</p>
-                </div>
-
-                <div className="mt-4 flex flex-wrap gap-1.5">
-                  {subject.topics.map((topic) => (
-                    <span key={topic} className="rounded-full bg-surface-muted px-2.5 py-1 text-[10px] font-medium text-foreground-muted">
-                      {topic}
+                    <span className="shrink-0 rounded-full bg-paper px-2.5 py-1 text-[10px] font-semibold tabular-nums text-foreground-muted">
+                      {subject.topicCount} topic{subject.topicCount === 1 ? "" : "s"} · {subject.lessonCount} lesson{subject.lessonCount === 1 ? "" : "s"} · {subject.questionCount} question{subject.questionCount === 1 ? "" : "s"}
                     </span>
-                  ))}
-                </div>
+                  </div>
 
-                <div className="mt-6 flex items-center gap-2 text-sm font-semibold text-north-red">
-                  {subject.progress > 0 ? "Continue path" : "Start path"}
-                  <svg className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-                    <path d="M5 12h14M13 6l6 6-6 6" />
-                  </svg>
-                </div>
-              </Link>
-            ))}
-          </div>
+                  <p className="mt-5 text-[11px] font-semibold tracking-[0.12em] text-foreground-subtle uppercase">
+                    {subject.nextLesson ? "Next lesson" : "No next lesson"}
+                  </p>
+                  <p className="mt-1 text-sm font-medium text-foreground">
+                    {subject.nextLesson ? subject.nextLesson.title : "No published lessons yet"}
+                  </p>
+
+                  <p className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-north-red">
+                    Open {subject.name}
+                    <svg className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
+                  </p>
+                </Link>
+              ))}
+            </div>
+          )}
         </section>
 
         <section className="mt-10 rounded-[2rem] border border-border bg-paper/60 p-6 sm:p-8">
