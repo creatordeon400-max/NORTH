@@ -29,6 +29,61 @@ export function computeAgeYears(dateOfBirth: string | null): number | null {
   return age;
 }
 
+export type StudentProfileRow = typeof studentProfiles.$inferSelect;
+
+/** Load the account's student profile row, or null if none exists yet. */
+export async function getStudentProfileRow(
+  userId: string,
+): Promise<StudentProfileRow | null> {
+  const [profile] = await db
+    .select()
+    .from(studentProfiles)
+    .where(eq(studentProfiles.userId, userId))
+    .limit(1);
+  return profile ?? null;
+}
+
+/**
+ * Create-or-update the account's student profile from a validated patch.
+ * Sets onboardingCompletedAt on first save. Caller owns authentication
+ * and input validation (see profile actions).
+ */
+export async function saveStudentProfileRow(
+  userId: string,
+  patch: {
+    displayName: string;
+    schoolName: string | null;
+    classLevel: string | null;
+    targetExams: string[];
+    goals: string | null;
+    preferences: Record<string, unknown>;
+  },
+): Promise<StudentProfileRow> {
+  const existing = await getStudentProfileRow(userId);
+  if (!existing) {
+    const [created] = await db
+      .insert(studentProfiles)
+      .values({
+        userId,
+        displayName: patch.displayName,
+        schoolName: patch.schoolName,
+        classLevel: patch.classLevel,
+        targetExams: patch.targetExams,
+        goals: patch.goals,
+        preferences: patch.preferences,
+        onboardingCompletedAt: new Date().toISOString().slice(0, 10),
+      })
+      .returning();
+    return created;
+  }
+  const [updated] = await db
+    .update(studentProfiles)
+    .set({ ...patch })
+    .where(eq(studentProfiles.userId, userId))
+    .returning();
+  return updated;
+}
+
 export async function getStudentSafeguardingState(
   userId: string,
 ): Promise<StudentSafeguardingState | null> {

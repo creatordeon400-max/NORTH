@@ -1,36 +1,52 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import type { SubjectSummary } from "@/modules/learning";
+import type { AccountProfileState } from "@/app/profile/actions";
+import { saveAccountProfile } from "@/app/profile/actions";
 import { usePreviewState, resetPreviewState } from "@/components/preview/preview-store";
 import { getJambCourse } from "@/lib/jamb-courses";
 import { SiteFooter } from "@/components/layout/site-footer";
 
-export function ProfileView({ subjects }: { subjects: SubjectSummary[] }) {
+export function ProfileView({ subjects, account }: { subjects: SubjectSummary[]; account: AccountProfileState }) {
   const state = usePreviewState();
-  const course = getJambCourse(state.profile.course);
+  // When signed in and an account profile exists, it takes precedence for
+  // display; otherwise the browser-local profile is shown (honestly labelled).
+  const accountProfile = account.signedIn ? account.profile : null;
+  const shown = accountProfile?.name ? accountProfile : state.profile;
+  const course = getJambCourse(shown.course);
   const selected = subjects.filter((s) => state.selectedSubjects.includes(s.slug));
-  const hasProfile = Boolean(state.profile.name.trim());
+  const hasProfile = Boolean(shown.name.trim());
+  const [syncStatus, setSyncStatus] = useState<string | null>(null);
+
+  async function syncToAccount() {
+    setSyncStatus("Saving…");
+    const result = await saveAccountProfile(state.profile);
+    setSyncStatus(result.ok ? "Saved to your NORTH account." : result.error);
+  }
 
   return (
     <div className="min-h-screen bg-background">
       <div className="container-shell py-10 sm:py-14">
         <p className="np-kicker np-kicker-red">Student profile</p>
         <h1 className="mt-4 font-serif text-[clamp(2rem,4.5vw,3.5rem)] font-bold leading-[0.98] tracking-[-0.035em] text-foreground">
-          {hasProfile ? state.profile.name : "Your profile"}
+          {hasProfile ? shown.name : "Your profile"}
         </h1>
         <p className="mt-4 max-w-2xl text-[16px] leading-[1.7] text-foreground-muted">
-          This profile is saved in this browser only. Account sign-in exists for provisioned accounts, but public registration and account provisioning are not available yet.
+          {account.signedIn
+            ? "You are signed in. Use “Save browser profile to account” to store this profile in your NORTH account database. Dashboard and onboarding progress in this browser stay browser-local until synced."
+            : "This profile is saved in this browser only. Account sign-in exists for provisioned accounts, but public registration and account provisioning are not available yet."}
         </p>
 
         <div className="mt-8 grid gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
           <div className="surface-card p-6 sm:p-8">
             <h2 className="text-[20px] font-semibold tracking-[-0.02em] text-foreground">JAMB setup</h2>
             <dl className="mt-5 grid gap-4 sm:grid-cols-2 text-[14px]">
-              <div><dt className="text-foreground-subtle">Name</dt><dd className="mt-1 font-medium text-foreground">{state.profile.name || "Not set"}</dd></div>
-              <div><dt className="text-foreground-subtle">Exam year</dt><dd className="mt-1 font-medium text-foreground">JAMB {state.profile.examYear || "2026"}</dd></div>
+              <div><dt className="text-foreground-subtle">Name</dt><dd className="mt-1 font-medium text-foreground">{shown.name || "Not set"}</dd></div>
+              <div><dt className="text-foreground-subtle">Exam year</dt><dd className="mt-1 font-medium text-foreground">JAMB {shown.examYear || "2026"}</dd></div>
               <div className="sm:col-span-2"><dt className="text-foreground-subtle">Intended course / field</dt><dd className="mt-1 font-medium text-foreground">{course?.label || "Not selected"}</dd></div>
-              <div className="sm:col-span-2"><dt className="text-foreground-subtle">Focus</dt><dd className="mt-1 font-medium text-foreground">{state.profile.goal || "Not set"}</dd></div>
+              <div className="sm:col-span-2"><dt className="text-foreground-subtle">Focus</dt><dd className="mt-1 font-medium text-foreground">{shown.goal || "Not set"}</dd></div>
             </dl>
 
             {course && (
@@ -72,9 +88,25 @@ export function ProfileView({ subjects }: { subjects: SubjectSummary[] }) {
 
           <aside className="surface-card p-6">
             <p className="np-kicker">Account status</p>
-            <h2 className="mt-3 text-[20px] font-semibold tracking-[-0.02em] text-foreground">No account connected</h2>
-            <p className="mt-3 text-[14px] leading-[1.7] text-foreground-muted">Sign-in exists for provisioned accounts only. Public registration, password recovery, and email verification are not available yet.</p>
-            <Link href="/sign-in" className="np-btn np-btn-outline mt-5 w-full">Sign in (provisioned accounts)</Link>
+            {account.signedIn ? (
+              <>
+                <h2 className="mt-3 text-[20px] font-semibold tracking-[-0.02em] text-foreground">Account connected</h2>
+                <p className="mt-3 text-[14px] leading-[1.7] text-foreground-muted">
+                  Signed in as {account.email} ({account.role}).
+                  {accountProfile?.name
+                    ? " Showing your saved account profile above."
+                    : " No account profile saved yet — save your browser profile to sync it."}
+                </p>
+                <button type="button" onClick={syncToAccount} className="np-btn np-btn-primary mt-5 w-full">Save browser profile to account</button>
+                {syncStatus && <p role="status" className="mt-3 text-[13px] text-foreground-muted">{syncStatus}</p>}
+              </>
+            ) : (
+              <>
+                <h2 className="mt-3 text-[20px] font-semibold tracking-[-0.02em] text-foreground">No account connected</h2>
+                <p className="mt-3 text-[14px] leading-[1.7] text-foreground-muted">Sign-in exists for provisioned accounts only. Public registration, password recovery, and email verification are not available yet.</p>
+                <Link href="/sign-in" className="np-btn np-btn-outline mt-5 w-full">Sign in (provisioned accounts)</Link>
+              </>
+            )}
             <div className="mt-6 border-t border-border pt-5">
               <p className="text-[12px] font-medium text-foreground-subtle">What works now</p>
               <ul className="mt-3 space-y-2 text-[13px] leading-[1.6] text-foreground-muted">
