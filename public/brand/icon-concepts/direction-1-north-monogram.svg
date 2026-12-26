@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="NORTH icon direction 1: North monogram">
+  <defs><clipPath id="r"><rect width="512" height="512" rx="114"/></clipPath></defs>
+  <g clip-path="url(#r)">
+    <rect width="512" height="512" fill="#C81E2A"/>
+    <path d="M512 0H248L0 512h264L512 0Z" fill="#A51720" fill-opacity=".35"/>
+    <g transform="translate(256 266) scale(0.82) translate(-256 -256)">
+      <path d="M146 376V136h62v136l96-136h62v240h-62V240l-96 136h-62Z" fill="#F7F1EA"/>
+      <path d="M208 274l96-138h18L208 298v-24Z" fill="#1D1D1F" fill-opacity=".18"/>
+      <path d="M334 92l18 44 44 18-44 18-18 44-18-44-44-18 44-18 18-44Z" fill="#F7F1EA"/>
+      <path d="M334 126l7 18 18 7-18 7-7 18-7-18-18-7 18-7 7-18Z" fill="#C81E2A"/>
+      <path d="M132 398h248" stroke="#F7F1EA" stroke-width="12" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>
