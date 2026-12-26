@@ -52,12 +52,12 @@ Each directory under `modules/` is a product domain. A module owns its entities,
 - Normal dependency rule: infrastructure does not import product modules. This is not an absolute prohibition.
 - Narrow technical exception: infrastructure may import approved module schema exports exclusively for central schema composition and migration tooling. Infrastructure must never import module business services, repositories, or domain workflows, and must never own product-domain logic.
 
-### Database ownership (approved direction, not implemented)
+### Database ownership (approved; Phase 1 schema implemented)
 - **Infrastructure owns:** PostgreSQL connection/connection pooling, shared Drizzle client, migration tooling and configuration, the central schema registry/composition, and shared technical transaction helpers.
 - **Each product module owns:** its domain-specific Drizzle schema/table definitions, typed database queries/repositories, and domain-specific business logic. Domain definitions must not be relocated into infrastructure.
 - **Central schema registry (narrow technical exception):** the infrastructure-owned central schema registry composes approved module schema exports for Drizzle configuration and migration tooling. Infrastructure may import module schema exports exclusively for this purpose. This is a narrow technical exception to the normal dependency rule (infrastructure does not import product modules); it is not permission for infrastructure to import module business services, repositories, or domain workflows. It does not transfer domain ownership to infrastructure, and it must not create circular dependencies.
 - **Access rules:** client components never access database code. Modules never import database drivers directly. Cross-module data access uses the target module's public API; modules never read/write another module's tables directly.
-- **Existing infrastructure locations:** `src/infrastructure/database/client.ts` (shared Drizzle client), `src/infrastructure/database/connection.ts` (server-only connection config), `src/infrastructure/database/schema/index.ts` (central schema registry/composition; imports approved module schema exports only), `src/infrastructure/database/migrations/` (migrations output directory, `.gitkeep` only), and `drizzle.config.ts` (Drizzle migration config).
+- **Existing infrastructure locations:** `src/infrastructure/database/client.ts` (shared Drizzle client), `src/infrastructure/database/connection.ts` (server-only connection config), `src/infrastructure/database/schema/index.ts` (central schema registry/composition; imports approved module schema exports only), `src/infrastructure/database/migrations/` (migrations output directory; `0000_init_platform.sql` generated and applied to local `north_dev`), and `drizzle.config.ts` (Drizzle migration config).
 - **Future product-module locations (not created in this stage):** `src/modules/<module>/server/schema.ts` (module-owned domain-specific Drizzle schema/table definitions) and `src/modules/<module>/server/queries.ts` (module-owned typed database queries/repositories).
 
 ## Database infrastructure status
@@ -65,13 +65,13 @@ Each directory under `modules/` is a product domain. A module owns its entities,
 PostgreSQL with Drizzle ORM is the approved database direction. Drizzle infrastructure files exist in `src/infrastructure/database/`:
 - `client.ts` — shared Drizzle client over `pg.Pool`, configured with `DATABASE_URL`.
 - `connection.ts` — PostgreSQL pool and query helper, configured with `DATABASE_URL`.
-- `schema/index.ts` — central schema registry composing module-owned schema exports (`tables = []` until a product module is approved).
-- `migrations/` — migrations output directory (`.gitkeep` only; no generated migration files).
+- `schema/index.ts` — central schema registry composing module-owned schema exports (54 product-domain tables across 11 modules).
+- `migrations/` — migrations output directory (`0000_init_platform.sql` generated and applied to local `north_dev`).
 - `drizzle.config.ts` — Drizzle Kit configuration (`postgresql` dialect, `DATABASE_MIGRATION_URL`), with `db:generate` and `db:migrate` scripts in `package.json`.
 
 Runtime and migration credentials are separated through `DATABASE_URL` (application runtime) and `DATABASE_MIGRATION_URL` (migration tooling).
 
-No product-domain database schemas or tables have been created. No generated migration files exist. No database connection was established during this review. The presence of infrastructure tooling does not imply a live database connection or initialized product schema. Database infrastructure is introduced only in a separately approved stage.
+Phase 1 defines 54 product-domain tables across module schemas, composed by the central registry; the initial migration (`0000_init_platform.sql`) has been applied to the local `north_dev` database and the initial seed populated 112 records across 12 tables. The seeded Terry tutor row is profile metadata only and does not mean operational AI or 3D functionality exists. The demo learning UI still uses hardcoded content; real module-to-database integrations are not yet implemented.
 
 No paid services, hosting, or subscriptions are introduced. All tooling is free and open-source.
 
@@ -98,7 +98,7 @@ No paid services, hosting, or subscriptions are introduced. All tooling is free 
 - No DMs at launch.
 - Learning loop: EXPLORE → THINK → TEST → REFLECT → ADAPT.
 
-## Authentication library evaluation (undecided)
+## Authentication: Better Auth (approved; foundation implemented)
 
 **Auth.js** (official documentation, accessed 2026-12-17):
 - Credentials provider does not automatically persist users; `authorize` callback returns a user object or `null`, with password hashing, rate-limiting, and password reset supplied by the caller.
@@ -119,7 +119,7 @@ No paid services, hosting, or subscriptions are introduced. All tooling is free 
 - Database hooks (before/after) can abort operations (e.g. TOS check).
 
 **Decision status:**
-Better Auth is the preferred candidate for further evaluation. It is **not** selected or approved for installation. The founder retains final selection authority. Neither library owns NORTH's platform authorization policy.
+Better Auth 1.7.31 is approved and its authentication foundation is implemented in the identity module: email/password enabled, public registration closed, database-backed sessions, server-owned roles with no admin plugin, and no social providers. The founder remains the sole Platform Owner. Legal-document activation, age/safeguarding policy and email verification remain unresolved, so public registration stays closed.
 
 ## Legal foundation recovery
 

@@ -4,16 +4,13 @@
 
 NORTH is a global knowledge and intelligence company building a serious, education-focused platform.
 
-## Current status (founder-verified)
+## Current status (reconciled Stage A, 2026-12-26)
 
-- Phase 1 implementation is committed at `d6a5174`.
-- Approved stack: Next.js App Router, React, TypeScript, Tailwind CSS, npm, PostgreSQL 18 + Drizzle ORM.
-- The project defines 54 domain tables. The initial migration has been successfully applied to the local `north_dev` database, as verified during Phase 1.
-- The initial seed has successfully populated 112 records across 12 tables.
-- Four legal document versions remain drafts. No default users or credentials exist.
-- Demo learning UI still uses hardcoded content.
-- Authentication and real module integrations are not yet implemented.
-- Terry's seeded profile does not mean operational AI or 3D functionality exists.
+- Commits on `main`: `50c016b`, `d6a5174`, `acfeba8`, plus Stage A slices (see `git log`). Stack: Next.js 16 App Router, React 19, TypeScript strict, Tailwind CSS 4, npm, PostgreSQL 18 + Drizzle ORM, Better Auth 1.7.31.
+- Database (founder-verified): 54 domain tables; migration `0000` applied to local `north_dev`; seed populated 112 records / 12 tables; four legal versions remain DRAFT; zero users; no Platform Owner exists. Migration `0001_known_blizzard.sql` is prepared but **not applied** — do not apply without founder approval.
+- Verified 2026-12-26 (`next build`, typecheck, lint, tests pass; 8 DB-integration tests skipped without `TEST_DATABASE_URL`): identity foundation (sign-in UI, safe redirects, session-aware header, protected `/account` → `/sign-in?redirect=%2Faccount`, registration CLOSED, founder bootstrap implemented but not run, no email provider so recovery/verification not operational); legal/safeguarding code foundation (documents still draft, enforcement not live); JAMB code (syllabus JSON, mastery/study-plan engines, server-side grading at `/api/jamb/grade`); academic catalogue code (12 stages primary→lifelong, `/catalog`, `/catalog/engineering`); real routes `/dashboard`, `/profile`, `/practice`, `/learn/[subject]/[topic]/[lesson]`; PWA shell; Nova brand + `/brand/icons` three-direction comparison (founder pick pending).
+- Honesty boundaries: `/preview/*` is a development sandbox with **browser-local** progress only (`localStorage`, labelled "Saved in this browser") — not database persistence. Legacy `/learn` hub remains demo-labelled. Terry has a seeded profile row only — no AI provider or 3D runtime exists. Study Studio, Exam Centre runtime, Academic Intelligence, Community features are not operational yet (schemas/queries exist).
+- Netlify: not deployment-ready (no Netlify config/plugin; local PostgreSQL unreachable remotely — hosted DB decision required). Do not deploy without founder approval.
 
 ## Development
 
@@ -21,6 +18,13 @@ NORTH is a global knowledge and intelligence company building a serious, educati
 npm install
 npm run dev
 ```
+
+Open NORTH at:
+
+- Primary: http://north.localhost:3000
+- Fallback: http://localhost:3000
+
+`north.localhost` resolves to loopback in modern browsers; no hosts-file change is normally required. The `dev` script binds to `127.0.0.1` (local only, not publicly exposed). Keep localhost working as a fallback.
 
 ## Checks
 

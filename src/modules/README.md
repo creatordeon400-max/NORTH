@@ -4,11 +4,11 @@
 
 This directory holds product-domain modules for the NORTH modular monolith. Each module owns a distinct business domain: its entities, validation, domain logic, domain-specific Drizzle schema/table definitions, and typed database queries/repositories.
 
-## Approved modules (direction only, not implemented)
+## Approved modules
 
 | Module | Domain |
 |---|---|
-| `identity` | Account identity (auth is a future stage) |
+| `identity` | Account identity. Better Auth 1.7.31 foundation implemented server-side (email/password, registration closed); auth UI and legal/safeguarding gates pending. |
 | `students` | Student profiles (separate from identity) |
 | `learning` | Learning content and learning loop |
 | `exams` | JAMB, WAEC, NECO examination centre |
@@ -102,7 +102,7 @@ Product functionality is implemented only in separately approved stages. Empty p
 ## Deferred decisions (explicitly unapproved)
 - PostgreSQL installation and database creation.
 - Drizzle base dependencies and configuration exist; product-domain schema definitions and migration generation/application are outstanding.
-- Authentication library.
+- Public registration opening, email-verification transport, and legal/safeguarding policy.
 - Identity/session schema.
 - UUID versus integer ID strategy.
 - Product-domain tables.
