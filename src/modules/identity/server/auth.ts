@@ -19,6 +19,31 @@ import { account, session, user, verification } from "./schema";
  *   immediately on every request.
  * - Text primary keys (Better Auth adapter contract) are populated with UUIDs.
  */
+/**
+ * Trusted origins for Better Auth CSRF/origin checks.
+ * Parses comma/whitespace-separated env lists correctly (a previous
+ * /[,s]+/ split mangled every origin containing the letter "s").
+ * Development loopback origins are included outside production so the
+ * app works via localhost, 127.0.0.1, and north.localhost alike.
+ */
+export function resolveTrustedOrigins(env: NodeJS.ProcessEnv = process.env): string[] {
+  const origins = new Set<string>();
+  const add = (value?: string) => {
+    for (const origin of (value ?? "").split(/[,\s]+/)) {
+      const trimmed = origin.trim();
+      if (trimmed) origins.add(trimmed);
+    }
+  };
+  add(env.BETTER_AUTH_TRUSTED_ORIGINS);
+  add(env.BETTER_AUTH_URL);
+  if (env.NODE_ENV !== "production") {
+    origins.add("http://localhost:3000");
+    origins.add("http://127.0.0.1:3000");
+    origins.add("http://north.localhost:3000");
+  }
+  return [...origins];
+}
+
 export const auth = betterAuth({
   appName: "NORTH",
   baseURL: process.env.BETTER_AUTH_URL,
@@ -56,10 +81,7 @@ export const auth = betterAuth({
       generateId: () => crypto.randomUUID(),
     },
   },
-  trustedOrigins: (process.env.BETTER_AUTH_TRUSTED_ORIGINS ?? process.env.BETTER_AUTH_URL ?? "")
-    .split(/[,s]+/)
-    .map((origin) => origin.trim())
-    .filter(Boolean),
+  trustedOrigins: resolveTrustedOrigins(),
   plugins: [nextCookies()],
 });
 
