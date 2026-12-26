@@ -1,8 +1,11 @@
-import { integer, pgTable, text, timestamp, uniqueIndex } from "drizzle-orm/pg-core";
-import { createdAt, uuidId, uuidRef } from "../../../lib/schema-helpers";
+import { integer, jsonb, pgTable, text, timestamp, uniqueIndex } from "drizzle-orm/pg-core";
+import { createdAt, updatedAt, uuidId, uuidRef } from "../../../lib/schema-helpers";
 import { user } from "../../identity/server/schema";
 
-/** Legal documents: terms | privacy | learning | cookies */
+export const LEGAL_DOCUMENT_KEYS = ["terms", "learning", "privacy", "cookies"] as const;
+export type LegalDocumentKey = (typeof LEGAL_DOCUMENT_KEYS)[number];
+export type LegalDocumentStatus = "draft" | "published" | "superseded";
+
 export const legalDocuments = pgTable("legal_documents", {
   id: uuidId(),
   key: text("key").notNull().unique(),
@@ -36,8 +39,24 @@ export const legalAcceptances = pgTable("legal_acceptances", {
   documentVersionId: uuidRef("document_version_id")
     .notNull()
     .references(() => legalDocumentVersions.id, { onDelete: "restrict" }),
+  kind: text("kind").notNull().default("terms"),
   source: text("source").notNull(), // register | reaccept | google
   ipAddress: text("ip_address"),
   userAgent: text("user_agent"),
   createdAt: createdAt(),
 });
+
+export const userPreferences = pgTable(
+  "user_preferences",
+  {
+    id: uuidId(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    scope: text("scope").notNull(),
+    value: jsonb("value").$type<Record<string, unknown>>().notNull().default({}),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [uniqueIndex("user_preferences_user_scope_idx").on(t.userId, t.scope)],
+);
