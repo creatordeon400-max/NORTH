@@ -30,6 +30,7 @@ next-env.d.ts
 # Tool-generated
 .playwright-mcp/
 .kilo/
+.netlify/
 
 # Local document storage (Study Studio development adapter)
 storage/

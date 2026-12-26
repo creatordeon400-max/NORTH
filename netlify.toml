@@ -1,0 +1,15 @@
+# NORTH — Netlify deployment configuration (Stage C, preview preparation).
+# The Next.js runtime is pinned for reproducible builds; upgrade deliberately
+# (see docs/deployment/netlify-and-hosted-postgres.md). Netlify otherwise
+# auto-detects Next.js 13.5+ via its OpenNext adapter — pinning opts into
+# this exact, tested version instead of per-build auto-updates.
+
+[build]
+command = "next build"
+publish = ".next"
+
+[build.environment]
+NODE_VERSION = "22"
+
+[[plugins]]
+package = "@netlify/plugin-nextjs"
